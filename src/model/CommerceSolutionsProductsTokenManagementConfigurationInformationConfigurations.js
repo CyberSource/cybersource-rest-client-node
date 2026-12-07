@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault', 'model/NetworkTokenEnrollment'], factory);
+    define(['ApiClient', 'model/NetworkTokenEnrollment', 'model/TokenManagementConfigurationInformationConfigurationsVault'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault'), require('./NetworkTokenEnrollment'));
+    module.exports = factory(require('../ApiClient'), require('./NetworkTokenEnrollment'), require('./TokenManagementConfigurationInformationConfigurationsVault'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations = factory(root.CyberSource.ApiClient, root.CyberSource.CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault, root.CyberSource.NetworkTokenEnrollment);
+    root.CyberSource.CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations = factory(root.CyberSource.ApiClient, root.CyberSource.NetworkTokenEnrollment, root.CyberSource.TokenManagementConfigurationInformationConfigurationsVault);
   }
-}(this, function(ApiClient, CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault, NetworkTokenEnrollment) {
+}(this, function(ApiClient, NetworkTokenEnrollment, TokenManagementConfigurationInformationConfigurationsVault) {
   'use strict';
 
 
@@ -67,7 +67,7 @@
         obj['parentProfileId'] = ApiClient.convertToType(data['parentProfileId'], 'String');
       }
       if (data.hasOwnProperty('vault')) {
-        obj['vault'] = CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault.constructFromObject(data['vault']);
+        obj['vault'] = TokenManagementConfigurationInformationConfigurationsVault.constructFromObject(data['vault']);
       }
       if (data.hasOwnProperty('networkTokenEnrollment')) {
         obj['networkTokenEnrollment'] = NetworkTokenEnrollment.constructFromObject(data['networkTokenEnrollment']);
@@ -82,7 +82,7 @@
    */
   exports.prototype['parentProfileId'] = undefined;
   /**
-   * @member {module:model/CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault} vault
+   * @member {module:model/TokenManagementConfigurationInformationConfigurationsVault} vault
    */
   exports.prototype['vault'] = undefined;
   /**

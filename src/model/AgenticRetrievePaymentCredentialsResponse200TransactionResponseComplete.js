@@ -54,6 +54,10 @@
 
 
 
+
+
+
+
   };
 
   /**
@@ -76,11 +80,23 @@
       if (data.hasOwnProperty('status')) {
         obj['status'] = ApiClient.convertToType(data['status'], 'String');
       }
-      if (data.hasOwnProperty('authorization')) {
-        obj['authorization'] = ApiClient.convertToType(data['authorization'], 'String');
-      }
       if (data.hasOwnProperty('signedPayload')) {
         obj['signedPayload'] = ApiClient.convertToType(data['signedPayload'], 'String');
+      }
+      if (data.hasOwnProperty('network')) {
+        obj['network'] = ApiClient.convertToType(data['network'], 'String');
+      }
+      if (data.hasOwnProperty('panLastFour')) {
+        obj['panLastFour'] = ApiClient.convertToType(data['panLastFour'], 'String');
+      }
+      if (data.hasOwnProperty('panExpirationMonth')) {
+        obj['panExpirationMonth'] = ApiClient.convertToType(data['panExpirationMonth'], 'String');
+      }
+      if (data.hasOwnProperty('panExpirationYear')) {
+        obj['panExpirationYear'] = ApiClient.convertToType(data['panExpirationYear'], 'String');
+      }
+      if (data.hasOwnProperty('paymentAccountReference')) {
+        obj['paymentAccountReference'] = ApiClient.convertToType(data['paymentAccountReference'], 'String');
       }
     }
     return obj;
@@ -97,20 +113,40 @@
    */
   exports.prototype['instructionId'] = undefined;
   /**
-   * Status of the Retrieve Payment Credentials request.
+   * Status of the Retrieve Payment Credentials request.   Possible values:   - `COMPLETED` - the signed payload is present and ready for use by the merchant's payment processor. 
    * @member {String} status
    */
   exports.prototype['status'] = undefined;
-  /**
-   * First Party Authorization Token/code.
-   * @member {String} authorization
-   */
-  exports.prototype['authorization'] = undefined;
   /**
    * Signed payload containing the payment credentials.
    * @member {String} signedPayload
    */
   exports.prototype['signedPayload'] = undefined;
+  /**
+   * Card network of the credential. Returned for purchase intents created with Credentials for instruction.
+   * @member {String} network
+   */
+  exports.prototype['network'] = undefined;
+  /**
+   * Last four digits of the card number. Returned for purchase intents created with Credentials for instruction.
+   * @member {String} panLastFour
+   */
+  exports.prototype['panLastFour'] = undefined;
+  /**
+   * Card expiration month, 2 digits. Returned for purchase intents created with Credentials for instruction.
+   * @member {String} panExpirationMonth
+   */
+  exports.prototype['panExpirationMonth'] = undefined;
+  /**
+   * Card expiration year, 4 digits. Returned for purchase intents created with Credentials for instruction.
+   * @member {String} panExpirationYear
+   */
+  exports.prototype['panExpirationYear'] = undefined;
+  /**
+   * Payment Account Reference, returned when available, for purchase intents created with Credentials for instruction.
+   * @member {String} paymentAccountReference
+   */
+  exports.prototype['paymentAccountReference'] = undefined;
 
 
 

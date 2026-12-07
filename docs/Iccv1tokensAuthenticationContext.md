@@ -3,6 +3,6 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | **String** | Authentication Context action. | [optional] 
+**action** | **String** | (Optional) Authentication Context action. | [optional] 
 
 

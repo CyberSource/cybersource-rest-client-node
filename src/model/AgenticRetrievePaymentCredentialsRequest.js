@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Iccv1instructionsinstructionIdcredentialsTransactionData', 'model/Iccv1tokensPaymentInformation'], factory);
+    define(['ApiClient', 'model/Iccv1credentialsforinstructionAgent', 'model/Iccv1instructionsinstructionIdcredentialsTransactionData', 'model/Iccv1tokensPaymentInformation'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Iccv1instructionsinstructionIdcredentialsTransactionData'), require('./Iccv1tokensPaymentInformation'));
+    module.exports = factory(require('../ApiClient'), require('./Iccv1credentialsforinstructionAgent'), require('./Iccv1instructionsinstructionIdcredentialsTransactionData'), require('./Iccv1tokensPaymentInformation'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.AgenticRetrievePaymentCredentialsRequest = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1instructionsinstructionIdcredentialsTransactionData, root.CyberSource.Iccv1tokensPaymentInformation);
+    root.CyberSource.AgenticRetrievePaymentCredentialsRequest = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1credentialsforinstructionAgent, root.CyberSource.Iccv1instructionsinstructionIdcredentialsTransactionData, root.CyberSource.Iccv1tokensPaymentInformation);
   }
-}(this, function(ApiClient, Iccv1instructionsinstructionIdcredentialsTransactionData, Iccv1tokensPaymentInformation) {
+}(this, function(ApiClient, Iccv1credentialsforinstructionAgent, Iccv1instructionsinstructionIdcredentialsTransactionData, Iccv1tokensPaymentInformation) {
   'use strict';
 
 
@@ -43,9 +43,9 @@
    * Constructs a new <code>AgenticRetrievePaymentCredentialsRequest</code>.
    * @alias module:model/AgenticRetrievePaymentCredentialsRequest
    * @class
-   * @param clientCorrelationId {String} Client Correlation Id used during the tokenization or during FIDO assertion.
+   * @param clientCorrelationId {String} (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @param paymentInformation {module:model/Iccv1tokensPaymentInformation} 
-   * @param transactionData {Array.<module:model/Iccv1instructionsinstructionIdcredentialsTransactionData>} List of transaction data.
+   * @param transactionData {Array.<module:model/Iccv1instructionsinstructionIdcredentialsTransactionData>} (Required) List of transaction data.   For purchase intents created with Credentials for instruction, exactly one entry is accepted; sending more than one is rejected with HTTP 400. 
    */
   var exports = function(clientCorrelationId, paymentInformation, transactionData) {
     var _this = this;
@@ -53,6 +53,7 @@
     _this['clientCorrelationId'] = clientCorrelationId;
     _this['paymentInformation'] = paymentInformation;
     _this['transactionData'] = transactionData;
+
   };
 
   /**
@@ -75,12 +76,15 @@
       if (data.hasOwnProperty('transactionData')) {
         obj['transactionData'] = ApiClient.convertToType(data['transactionData'], [Iccv1instructionsinstructionIdcredentialsTransactionData]);
       }
+      if (data.hasOwnProperty('agent')) {
+        obj['agent'] = Iccv1credentialsforinstructionAgent.constructFromObject(data['agent']);
+      }
     }
     return obj;
   }
 
   /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @member {String} clientCorrelationId
    */
   exports.prototype['clientCorrelationId'] = undefined;
@@ -89,10 +93,14 @@
    */
   exports.prototype['paymentInformation'] = undefined;
   /**
-   * List of transaction data.
+   * (Required) List of transaction data.   For purchase intents created with Credentials for instruction, exactly one entry is accepted; sending more than one is rejected with HTTP 400. 
    * @member {Array.<module:model/Iccv1instructionsinstructionIdcredentialsTransactionData>} transactionData
    */
   exports.prototype['transactionData'] = undefined;
+  /**
+   * @member {module:model/Iccv1credentialsforinstructionAgent} agent
+   */
+  exports.prototype['agent'] = undefined;
 
 
 

@@ -74,6 +74,24 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property agent (base name: "agent")', function() {
+      // uncomment below and update the code to test the property agent
+      //var instane = new CyberSource.AgenticConfirmTransactionEventsRequest();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property instructionCompleted (base name: "instructionCompleted")', function() {
+      // uncomment below and update the code to test the property instructionCompleted
+      //var instane = new CyberSource.AgenticConfirmTransactionEventsRequest();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property mandatesCompleted (base name: "mandatesCompleted")', function() {
+      // uncomment below and update the code to test the property mandatesCompleted
+      //var instane = new CyberSource.AgenticConfirmTransactionEventsRequest();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

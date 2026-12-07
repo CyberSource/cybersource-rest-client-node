@@ -74,14 +74,38 @@
       //expect(instance).to.be();
     });
 
-    it('should have the property authorization (base name: "authorization")', function() {
-      // uncomment below and update the code to test the property authorization
+    it('should have the property signedPayload (base name: "signedPayload")', function() {
+      // uncomment below and update the code to test the property signedPayload
       //var instane = new CyberSource.AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete();
       //expect(instance).to.be();
     });
 
-    it('should have the property signedPayload (base name: "signedPayload")', function() {
-      // uncomment below and update the code to test the property signedPayload
+    it('should have the property network (base name: "network")', function() {
+      // uncomment below and update the code to test the property network
+      //var instane = new CyberSource.AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property panLastFour (base name: "panLastFour")', function() {
+      // uncomment below and update the code to test the property panLastFour
+      //var instane = new CyberSource.AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property panExpirationMonth (base name: "panExpirationMonth")', function() {
+      // uncomment below and update the code to test the property panExpirationMonth
+      //var instane = new CyberSource.AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property panExpirationYear (base name: "panExpirationYear")', function() {
+      // uncomment below and update the code to test the property panExpirationYear
+      //var instane = new CyberSource.AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property paymentAccountReference (base name: "paymentAccountReference")', function() {
+      // uncomment below and update the code to test the property paymentAccountReference
       //var instane = new CyberSource.AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete();
       //expect(instance).to.be();
     });

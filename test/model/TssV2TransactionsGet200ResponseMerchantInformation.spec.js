@@ -62,6 +62,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property acquirerId (base name: "acquirerId")', function() {
+      // uncomment below and update the code to test the property acquirerId
+      //var instane = new CyberSource.TssV2TransactionsGet200ResponseMerchantInformation();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

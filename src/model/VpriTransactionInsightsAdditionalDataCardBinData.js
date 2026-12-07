@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings'], factory);
+    define(['ApiClient', 'model/VpriInsightWarnings'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings'));
+    module.exports = factory(require('../ApiClient'), require('./VpriInsightWarnings'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.VpriTransactionInsightsAdditionalDataCardBinData = factory(root.CyberSource.ApiClient, root.CyberSource.UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings);
+    root.CyberSource.VpriTransactionInsightsAdditionalDataCardBinData = factory(root.CyberSource.ApiClient, root.CyberSource.VpriInsightWarnings);
   }
-}(this, function(ApiClient, UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings) {
+}(this, function(ApiClient, VpriInsightWarnings) {
   'use strict';
 
 
@@ -103,7 +103,7 @@
         obj['status'] = ApiClient.convertToType(data['status'], 'String');
       }
       if (data.hasOwnProperty('warnings')) {
-        obj['warnings'] = ApiClient.convertToType(data['warnings'], [UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings]);
+        obj['warnings'] = ApiClient.convertToType(data['warnings'], [VpriInsightWarnings]);
       }
     }
     return obj;
@@ -161,7 +161,7 @@
   exports.prototype['status'] = undefined;
   /**
    * BIN-lookup-specific warnings. An empty array indicates a clean lookup. Warning codes include BIN_NO_MATCH, BIN_INPUT_MISSING, BIN_LOOKUP_ERROR, BIN_AMBIGUOUS, BIN_LOOKUP_INPUT_ERROR.
-   * @member {Array.<module:model/UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings>} warnings
+   * @member {Array.<module:model/VpriInsightWarnings>} warnings
    */
   exports.prototype['warnings'] = undefined;
 

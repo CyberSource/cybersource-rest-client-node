@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['Authentication/MLEUtility', 'ApiClient', 'model/FeedJobStatusResponse', 'model/InlineResponse4007', 'model/ProductAcceptedFeedResponse', 'model/ProductCatalogResponse', 'model/ProductDetailResponse', 'model/ProductFeedRequest'], factory);
+    define(['Authentication/MLEUtility', 'ApiClient', 'model/FeedJobStatusResponse', 'model/InlineResponse4006', 'model/ProductAcceptedFeedResponse', 'model/ProductCatalogResponse', 'model/ProductDetailResponse', 'model/ProductFeedRequest'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/FeedJobStatusResponse'), require('../model/InlineResponse4007'), require('../model/ProductAcceptedFeedResponse'), require('../model/ProductCatalogResponse'), require('../model/ProductDetailResponse'), require('../model/ProductFeedRequest'));
+    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/FeedJobStatusResponse'), require('../model/InlineResponse4006'), require('../model/ProductAcceptedFeedResponse'), require('../model/ProductCatalogResponse'), require('../model/ProductDetailResponse'), require('../model/ProductFeedRequest'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.ProductFeedApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.FeedJobStatusResponse, root.CyberSource.InlineResponse4007, root.CyberSource.ProductAcceptedFeedResponse, root.CyberSource.ProductCatalogResponse, root.CyberSource.ProductDetailResponse, root.CyberSource.ProductFeedRequest);
+    root.CyberSource.ProductFeedApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.FeedJobStatusResponse, root.CyberSource.InlineResponse4006, root.CyberSource.ProductAcceptedFeedResponse, root.CyberSource.ProductCatalogResponse, root.CyberSource.ProductDetailResponse, root.CyberSource.ProductFeedRequest);
   }
-}(this, function(MLEUtility, ApiClient, FeedJobStatusResponse, InlineResponse4007, ProductAcceptedFeedResponse, ProductCatalogResponse, ProductDetailResponse, ProductFeedRequest) {
+}(this, function(MLEUtility, ApiClient, FeedJobStatusResponse, InlineResponse4006, ProductAcceptedFeedResponse, ProductCatalogResponse, ProductDetailResponse, ProductFeedRequest) {
   'use strict';
 
   /**

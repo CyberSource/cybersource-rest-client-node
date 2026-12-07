@@ -41,10 +41,10 @@
 
   /**
    * Constructs a new <code>Iccv1tokensPaymentInformationInstrumentIdentifier</code>.
-   * Instrument Identifier data.
+   * (Conditional) Instrument Identifier data. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided.
    * @alias module:model/Iccv1tokensPaymentInformationInstrumentIdentifier
    * @class
-   * @param id {String} Unique identifier for the Instrument Identifier token used in the transaction.
+   * @param id {String} (Required) Unique identifier for the Instrument Identifier token used in the transaction.
    */
   var exports = function(id) {
     var _this = this;
@@ -71,7 +71,7 @@
   }
 
   /**
-   * Unique identifier for the Instrument Identifier token used in the transaction.
+   * (Required) Unique identifier for the Instrument Identifier token used in the transaction.
    * @member {String} id
    */
   exports.prototype['id'] = undefined;

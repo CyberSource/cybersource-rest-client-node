@@ -44,13 +44,16 @@
    * Attachment data.
    * @alias module:model/Iccv1instructionsinstructionIdcredentialsAttachments
    * @class
+   * @param name {String} (Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc.
+   * @param contentType {String} (Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
+   * @param content {String} (Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding.
    */
-  var exports = function() {
+  var exports = function(name, contentType, content) {
     var _this = this;
 
-
-
-
+    _this['name'] = name;
+    _this['contentType'] = contentType;
+    _this['content'] = content;
   };
 
   /**
@@ -78,17 +81,17 @@
   }
 
   /**
-   * Type/Name of the image. For example - product, payment confirmation, cart etc.
+   * (Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc.
    * @member {String} name
    */
   exports.prototype['name'] = undefined;
   /**
-   * Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
+   * (Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
    * @member {String} contentType
    */
   exports.prototype['contentType'] = undefined;
   /**
-   * Image(Binary) in Base64 encoded with no padding.
+   * (Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding.
    * @member {String} content
    */
   exports.prototype['content'] = undefined;

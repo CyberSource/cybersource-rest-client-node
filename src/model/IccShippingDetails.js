@@ -41,7 +41,7 @@
 
   /**
    * Constructs a new <code>IccShippingDetails</code>.
-   * Shipping Details data.
+   * (Optional) Ignored for purchase intents created with Credentials for instruction.
    * @alias module:model/IccShippingDetails
    * @class
    */
@@ -70,7 +70,7 @@
   }
 
   /**
-   * Method of shipping (e.g., Standard, Express)
+   * (Optional) Method of shipping (e.g., Standard, Express)
    * @member {String} shippingMethod
    */
   exports.prototype['shippingMethod'] = undefined;

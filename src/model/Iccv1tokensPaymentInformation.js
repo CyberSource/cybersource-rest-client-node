@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Iccv1tokensPaymentInformationCustomer', 'model/Iccv1tokensPaymentInformationInstrumentIdentifier', 'model/Iccv1tokensPaymentInformationPaymentInstrument'], factory);
+    define(['ApiClient', 'model/Iccv1tokensPaymentInformationCustomer', 'model/Iccv1tokensPaymentInformationInstrumentIdentifier', 'model/Iccv1tokensPaymentInformationPaymentInstrument', 'model/Iccv1tokensPaymentInformationTokenizedCard'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Iccv1tokensPaymentInformationCustomer'), require('./Iccv1tokensPaymentInformationInstrumentIdentifier'), require('./Iccv1tokensPaymentInformationPaymentInstrument'));
+    module.exports = factory(require('../ApiClient'), require('./Iccv1tokensPaymentInformationCustomer'), require('./Iccv1tokensPaymentInformationInstrumentIdentifier'), require('./Iccv1tokensPaymentInformationPaymentInstrument'), require('./Iccv1tokensPaymentInformationTokenizedCard'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.Iccv1tokensPaymentInformation = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1tokensPaymentInformationCustomer, root.CyberSource.Iccv1tokensPaymentInformationInstrumentIdentifier, root.CyberSource.Iccv1tokensPaymentInformationPaymentInstrument);
+    root.CyberSource.Iccv1tokensPaymentInformation = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1tokensPaymentInformationCustomer, root.CyberSource.Iccv1tokensPaymentInformationInstrumentIdentifier, root.CyberSource.Iccv1tokensPaymentInformationPaymentInstrument, root.CyberSource.Iccv1tokensPaymentInformationTokenizedCard);
   }
-}(this, function(ApiClient, Iccv1tokensPaymentInformationCustomer, Iccv1tokensPaymentInformationInstrumentIdentifier, Iccv1tokensPaymentInformationPaymentInstrument) {
+}(this, function(ApiClient, Iccv1tokensPaymentInformationCustomer, Iccv1tokensPaymentInformationInstrumentIdentifier, Iccv1tokensPaymentInformationPaymentInstrument, Iccv1tokensPaymentInformationTokenizedCard) {
   'use strict';
 
 
@@ -41,17 +41,17 @@
 
   /**
    * Constructs a new <code>Iccv1tokensPaymentInformation</code>.
-   * Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, or instrumentIdentifier must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.
+   * Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.
    * @alias module:model/Iccv1tokensPaymentInformation
    * @class
-   * @param instrumentIdentifier {module:model/Iccv1tokensPaymentInformationInstrumentIdentifier} 
    */
-  var exports = function(instrumentIdentifier) {
+  var exports = function() {
     var _this = this;
 
 
 
-    _this['instrumentIdentifier'] = instrumentIdentifier;
+
+
   };
 
   /**
@@ -74,6 +74,9 @@
       if (data.hasOwnProperty('instrumentIdentifier')) {
         obj['instrumentIdentifier'] = Iccv1tokensPaymentInformationInstrumentIdentifier.constructFromObject(data['instrumentIdentifier']);
       }
+      if (data.hasOwnProperty('tokenizedCard')) {
+        obj['tokenizedCard'] = Iccv1tokensPaymentInformationTokenizedCard.constructFromObject(data['tokenizedCard']);
+      }
     }
     return obj;
   }
@@ -90,6 +93,10 @@
    * @member {module:model/Iccv1tokensPaymentInformationInstrumentIdentifier} instrumentIdentifier
    */
   exports.prototype['instrumentIdentifier'] = undefined;
+  /**
+   * @member {module:model/Iccv1tokensPaymentInformationTokenizedCard} tokenizedCard
+   */
+  exports.prototype['tokenizedCard'] = undefined;
 
 
 

@@ -68,6 +68,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property tokenizedCardId (base name: "tokenizedCardId")', function() {
+      // uncomment below and update the code to test the property tokenizedCardId
+      //var instane = new CyberSource.AgenticCardEnrollmentResponse202();
+      //expect(instance).to.be();
+    });
+
     it('should have the property pendingEvents (base name: "pendingEvents")', function() {
       // uncomment below and update the code to test the property pendingEvents
       //var instane = new CyberSource.AgenticCardEnrollmentResponse202();

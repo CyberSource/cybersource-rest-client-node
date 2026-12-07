@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['Authentication/MLEUtility', 'ApiClient', 'model/CreateOfferResponse', 'model/GetOfferResponse', 'model/InlineResponse4006', 'model/InlineResponse5022', 'model/OfferRequest'], factory);
+    define(['Authentication/MLEUtility', 'ApiClient', 'model/CreateOfferResponse', 'model/GetOfferResponse', 'model/InlineResponse4005', 'model/InlineResponse5022', 'model/OfferRequest'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/CreateOfferResponse'), require('../model/GetOfferResponse'), require('../model/InlineResponse4006'), require('../model/InlineResponse5022'), require('../model/OfferRequest'));
+    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/CreateOfferResponse'), require('../model/GetOfferResponse'), require('../model/InlineResponse4005'), require('../model/InlineResponse5022'), require('../model/OfferRequest'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.OffersApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.CreateOfferResponse, root.CyberSource.GetOfferResponse, root.CyberSource.InlineResponse4006, root.CyberSource.InlineResponse5022, root.CyberSource.OfferRequest);
+    root.CyberSource.OffersApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.CreateOfferResponse, root.CyberSource.GetOfferResponse, root.CyberSource.InlineResponse4005, root.CyberSource.InlineResponse5022, root.CyberSource.OfferRequest);
   }
-}(this, function(MLEUtility, ApiClient, CreateOfferResponse, GetOfferResponse, InlineResponse4006, InlineResponse5022, OfferRequest) {
+}(this, function(MLEUtility, ApiClient, CreateOfferResponse, GetOfferResponse, InlineResponse4005, InlineResponse5022, OfferRequest) {
   'use strict';
 
   /**

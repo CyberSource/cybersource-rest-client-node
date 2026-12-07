@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Iccv1instructionsinstructionIdconfirmationsMerchantInformation', 'model/Iccv1instructionsinstructionIdconfirmationsOrderInformation', 'model/Iccv1instructionsinstructionIdconfirmationsProcessorInformation', 'model/Iccv1instructionsinstructionIdcredentialsClientReferenceInformation'], factory);
+    define(['ApiClient', 'model/Iccv1instructionsinstructionIdconfirmationsMandateReferenceData', 'model/Iccv1instructionsinstructionIdconfirmationsMerchantInformation', 'model/Iccv1instructionsinstructionIdconfirmationsOrderInformation', 'model/Iccv1instructionsinstructionIdconfirmationsProcessorInformation', 'model/Iccv1instructionsinstructionIdcredentialsClientReferenceInformation'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Iccv1instructionsinstructionIdconfirmationsMerchantInformation'), require('./Iccv1instructionsinstructionIdconfirmationsOrderInformation'), require('./Iccv1instructionsinstructionIdconfirmationsProcessorInformation'), require('./Iccv1instructionsinstructionIdcredentialsClientReferenceInformation'));
+    module.exports = factory(require('../ApiClient'), require('./Iccv1instructionsinstructionIdconfirmationsMandateReferenceData'), require('./Iccv1instructionsinstructionIdconfirmationsMerchantInformation'), require('./Iccv1instructionsinstructionIdconfirmationsOrderInformation'), require('./Iccv1instructionsinstructionIdconfirmationsProcessorInformation'), require('./Iccv1instructionsinstructionIdcredentialsClientReferenceInformation'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.Iccv1instructionsinstructionIdconfirmationsConfirmationData = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsMerchantInformation, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsOrderInformation, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsProcessorInformation, root.CyberSource.Iccv1instructionsinstructionIdcredentialsClientReferenceInformation);
+    root.CyberSource.Iccv1instructionsinstructionIdconfirmationsConfirmationData = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsMandateReferenceData, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsMerchantInformation, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsOrderInformation, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsProcessorInformation, root.CyberSource.Iccv1instructionsinstructionIdcredentialsClientReferenceInformation);
   }
-}(this, function(ApiClient, Iccv1instructionsinstructionIdconfirmationsMerchantInformation, Iccv1instructionsinstructionIdconfirmationsOrderInformation, Iccv1instructionsinstructionIdconfirmationsProcessorInformation, Iccv1instructionsinstructionIdcredentialsClientReferenceInformation) {
+}(this, function(ApiClient, Iccv1instructionsinstructionIdconfirmationsMandateReferenceData, Iccv1instructionsinstructionIdconfirmationsMerchantInformation, Iccv1instructionsinstructionIdconfirmationsOrderInformation, Iccv1instructionsinstructionIdconfirmationsProcessorInformation, Iccv1instructionsinstructionIdcredentialsClientReferenceInformation) {
   'use strict';
 
 
@@ -52,6 +52,8 @@
     _this['clientReferenceInformation'] = clientReferenceInformation;
 
 
+
+
     _this['processorInformation'] = processorInformation;
   };
 
@@ -68,6 +70,12 @@
 
       if (data.hasOwnProperty('clientReferenceInformation')) {
         obj['clientReferenceInformation'] = Iccv1instructionsinstructionIdcredentialsClientReferenceInformation.constructFromObject(data['clientReferenceInformation']);
+      }
+      if (data.hasOwnProperty('mandateReferenceData')) {
+        obj['mandateReferenceData'] = ApiClient.convertToType(data['mandateReferenceData'], [Iccv1instructionsinstructionIdconfirmationsMandateReferenceData]);
+      }
+      if (data.hasOwnProperty('encryptedPurchaseData')) {
+        obj['encryptedPurchaseData'] = ApiClient.convertToType(data['encryptedPurchaseData'], 'String');
       }
       if (data.hasOwnProperty('orderInformation')) {
         obj['orderInformation'] = Iccv1instructionsinstructionIdconfirmationsOrderInformation.constructFromObject(data['orderInformation']);
@@ -86,6 +94,16 @@
    * @member {module:model/Iccv1instructionsinstructionIdcredentialsClientReferenceInformation} clientReferenceInformation
    */
   exports.prototype['clientReferenceInformation'] = undefined;
+  /**
+   * (Conditional) Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. 
+   * @member {Array.<module:model/Iccv1instructionsinstructionIdconfirmationsMandateReferenceData>} mandateReferenceData
+   */
+  exports.prototype['mandateReferenceData'] = undefined;
+  /**
+   * (Optional) For purchase intents created with Credentials for instruction only. Order and shipping data in JWE form; decrypted only in the event of a dispute. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; send it when you want the order and shipping details kept on record for dispute resolution.
+   * @member {String} encryptedPurchaseData
+   */
+  exports.prototype['encryptedPurchaseData'] = undefined;
   /**
    * @member {module:model/Iccv1instructionsinstructionIdconfirmationsOrderInformation} orderInformation
    */

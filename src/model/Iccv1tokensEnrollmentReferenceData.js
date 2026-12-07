@@ -41,10 +41,10 @@
 
   /**
    * Constructs a new <code>Iccv1tokensEnrollmentReferenceData</code>.
-   * Enrollment Reference Data. Links the enrollment to an existing token reference.
+   * (Required) Enrollment Reference Data. Links the enrollment to an existing token reference.
    * @alias module:model/Iccv1tokensEnrollmentReferenceData
    * @class
-   * @param enrollmentReferenceType {String} Type of Enrollment Reference Data.
+   * @param enrollmentReferenceType {String} (Required) Type of Enrollment Reference Data.
    */
   var exports = function(enrollmentReferenceType) {
     var _this = this;
@@ -75,12 +75,12 @@
   }
 
   /**
-   * Type of Enrollment Reference Data.
+   * (Required) Type of Enrollment Reference Data.
    * @member {String} enrollmentReferenceType
    */
   exports.prototype['enrollmentReferenceType'] = undefined;
   /**
-   * Provider of Enrollment Reference Data.
+   * (Optional) Provider of Enrollment Reference Data.
    * @member {String} enrollmentReferenceProvider
    */
   exports.prototype['enrollmentReferenceProvider'] = undefined;

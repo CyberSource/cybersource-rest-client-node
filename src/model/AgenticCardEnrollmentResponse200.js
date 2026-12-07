@@ -50,6 +50,7 @@
 
     _this['clientCorrelationId'] = clientCorrelationId;
 
+
   };
 
   /**
@@ -69,6 +70,9 @@
       if (data.hasOwnProperty('status')) {
         obj['status'] = ApiClient.convertToType(data['status'], 'String');
       }
+      if (data.hasOwnProperty('tokenizedCardId')) {
+        obj['tokenizedCardId'] = ApiClient.convertToType(data['tokenizedCardId'], 'String');
+      }
     }
     return obj;
   }
@@ -79,10 +83,15 @@
    */
   exports.prototype['clientCorrelationId'] = undefined;
   /**
-   * Enrollment status.
+   * Enrollment status.   Possible values:   - `ACTIVE` - enrollment completed. The card is ready to use as a payment reference in subsequent requests. 
    * @member {String} status
    */
   exports.prototype['status'] = undefined;
+  /**
+   * Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.
+   * @member {String} tokenizedCardId
+   */
+  exports.prototype['tokenizedCardId'] = undefined;
 
 
 

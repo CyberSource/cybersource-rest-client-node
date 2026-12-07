@@ -15,5 +15,6 @@ Name | Type | Description | Notes
 **dateOfBirth** | **String** | Sender's date of birth. **Format**: `YYYYMMDD`.  This field is a `pass-through`, which means that CyberSource ensures that the value is eight numeric characters but otherwise does not verify the value or modify it in any way before sending it to the processor. If the field is not required for the transaction, CyberSource does not forward it to the processor.  | [optional] 
 **accountType** | **String** | Identifies the sender's account type.     This field is applicable for AFT transactions.      Valid values are:       - `00` for Other       - `01` for Routing Transit Number (RTN) + Bank Account Number (BAN)       - `02` for International Bank Account Number (IBAN)       - `03` for Card Account       - `04` for Email       - `05` for Phone Number       - `06` for Bank Account Number (BAN) + Bank Identification Code (BIC), also known as a SWIFT code       - `07` for Wallet ID       - `08` for Social Network ID  | [optional] 
 **account** | [**Ucv1sessionsDataSenderInformationAccount**](Ucv1sessionsDataSenderInformationAccount.md) |  | [optional] 
+**email** | **String** | The email address of the sender.<br><br>  Optional field.  | [optional] 
 
 

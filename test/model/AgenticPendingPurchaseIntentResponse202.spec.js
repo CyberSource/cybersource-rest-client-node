@@ -80,12 +80,6 @@
       //expect(instance).to.be();
     });
 
-    it('should have the property propertyName (base name: "propertyName")', function() {
-      // uncomment below and update the code to test the property propertyName
-      //var instane = new CyberSource.AgenticPendingPurchaseIntentResponse202();
-      //expect(instance).to.be();
-    });
-
   });
 
 }));

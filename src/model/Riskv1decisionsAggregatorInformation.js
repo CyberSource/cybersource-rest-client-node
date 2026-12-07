@@ -61,8 +61,8 @@
     if (data) {
       obj = obj || new exports();
 
-      if (data.hasOwnProperty('serviceProviderName')) {
-        obj['serviceProviderName'] = ApiClient.convertToType(data['serviceProviderName'], 'String');
+      if (data.hasOwnProperty('serviceProvidername')) {
+        obj['serviceProvidername'] = ApiClient.convertToType(data['serviceProvidername'], 'String');
       }
     }
     return obj;
@@ -70,9 +70,9 @@
 
   /**
    * Full payfac (payment facilitator) name required to assist issuer screening.
-   * @member {String} serviceProviderName
+   * @member {String} serviceProvidername
    */
-  exports.prototype['serviceProviderName'] = undefined;
+  exports.prototype['serviceProvidername'] = undefined;
 
 
 

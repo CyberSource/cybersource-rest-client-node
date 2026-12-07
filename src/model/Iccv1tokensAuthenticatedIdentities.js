@@ -44,7 +44,7 @@
    * Authenticated Identities data. Contains the identity assertion from the authentication provider.
    * @alias module:model/Iccv1tokensAuthenticatedIdentities
    * @class
-   * @param id {String} This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is 'FIDO2':     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
+   * @param id {String} (Required) This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is 'FIDO2':     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
    */
   var exports = function(id) {
     var _this = this;
@@ -79,17 +79,17 @@
   }
 
   /**
-   * Data related to the authenticated identity.
+   * (Optional) Data related to the authenticated identity.
    * @member {String} data
    */
   exports.prototype['data'] = undefined;
   /**
-   * Provider of the authenticated identity.
+   * (Optional) Provider of the authenticated identity.
    * @member {String} provider
    */
   exports.prototype['provider'] = undefined;
   /**
-   * This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is 'FIDO2':     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
+   * (Required) This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is 'FIDO2':     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
    * @member {String} id
    */
   exports.prototype['id'] = undefined;

@@ -74,6 +74,18 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property senderInformation (base name: "senderInformation")', function() {
+      // uncomment below and update the code to test the property senderInformation
+      //var instane = new CyberSource.Ucv1sessionsPaymentConfigurationsPAYPAL();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property merchantInformation (base name: "merchantInformation")', function() {
+      // uncomment below and update the code to test the property merchantInformation
+      //var instane = new CyberSource.Ucv1sessionsPaymentConfigurationsPAYPAL();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

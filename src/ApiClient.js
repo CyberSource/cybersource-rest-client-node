@@ -67,11 +67,28 @@ const agentPool = new Map();
     this.defaultHeaders = {};
 
     /**
-     * The default HTTP timeout for all API calls.
-     * @type {Number}
-     * @default 60000
+     * IMPORTANT NOTE:
+     * Axios’s timeout property behaves primarily as a response/read timeout (specifically, an inactivity timeout between incoming data chunks in Node.js). It does not include the time taken to establish the connection.
+     * In Node.js, for the connect timeout, setTimeout triggers on socket inactivity after the socket is assigned. If a DNS lookup stalls or a server drops TCP SYN packets silently, Node's OS-level TCP timeout (often 60–120+ seconds) takes over instead.
+     * In Node.js, for the read timeout, the timer resets every time a new chunk of data arrives on the socket.
+     * 
+     * Standard REST APIs (JSON / CRUD)
+     * • Recommended Value: 5,000 ms to 15,000 ms (5–15 seconds).
+     * • Why: REST endpoints are designed to process a request and return a complete payload quickly. A short timeout frees up client resources fast and lets you trigger retries or fallback UI states when a server hangs.
+     * 
+     * Streaming APIs (SSE, File Downloads, LLM Streams)
+     * • Recommended Value: 0 (disabled) or 30,000–60,000+ ms (30–60+ seconds).
+     * • Why: Because the timer resets on every received chunk, timeout acts as a heartbeat / stall detector. A 30-second timeout will keep a 5-minute stream alive as long as data arrives at least once every 30 seconds, aborting only if the stream freezes mid-transfer.
      */
-    this.timeout = 60000;
+
+    /**
+     * The default HTTP timeout for REST API calls.
+     * @type {Number}
+     * @default 10000
+     * Reduced to 10s (10s read + assumed ~2s connect = 12s total budget).
+     * Merchants must set explicitly for batch/report operations requiring longer windows.
+     */
+    this.timeout = 10000;
 
     /**
      * If set to false an additional timestamp parameter is added to all API GET calls to
@@ -555,6 +572,7 @@ const agentPool = new Map();
   exports.prototype.setConfiguration = function (configObject) {
 
     this.merchantConfig = new MerchantConfig(configObject);
+    this.resilience = new (require('./Resilience'))(this.merchantConfig.getResilienceSettings());
     this.constants = Constants;
     if(this.merchantConfig.getIntermediateHost()) {
       if(this.merchantConfig.getIntermediateHost().startsWith(this.constants.HTTP_URL_PREFIX) ||
@@ -670,7 +688,13 @@ const agentPool = new Map();
    * @param {Boolean} isResponseMLEForApi - Flag indicating if MLE is enabled for this API
    * constructor for a complex type.
    * @param {module:ApiClient~callApiCallback} callback The callback function.
-   * @returns {Object} The SuperAgent request object.
+   * @returns {Object} Cancellation handle with a signal and cancel(reason) method.
+   */
+  /**
+   * @callback module:ApiClient~callApiCallback
+   * @param {String} error Error message, if any.
+   * @param data The data returned by the service call.
+   * @param {String} response The complete HTTP response.
    */
   exports.prototype.callApi = function callApi(path, httpMethod, pathParams,
       queryParams, headerParams, formParams, bodyParam, authNames, contentTypes, accepts,
@@ -690,8 +714,18 @@ const agentPool = new Map();
       this.logger.warn('SSL verification is disabled. This is not recommended for production environments.');
     }
 
-    const CancelToken = axios.CancelToken;
-    const source = CancelToken.source();
+    const Controller = typeof AbortController === 'undefined' ? require('abort-controller') : AbortController;
+    const controller = new Controller();
+    var cancelReason;
+    var source = {
+      signal: controller.signal,
+      cancel: function(reason) {
+        if (!controller.signal.aborted) {
+          cancelReason = reason;
+          controller.abort();
+        }
+      }
+    };
 
     var fslib = require('fs');
     var pathlib = require('path');
@@ -700,8 +734,38 @@ const agentPool = new Map();
       baseURL: this.basePath,
       method: httpMethod,
       proxy: false,
-      headers: {}
+      headers: {},
+      signal: controller.signal
     };
+
+    var attempt;
+    function sendRequest(isDownload) {
+      try {
+        if (_this.resilience) {
+          attempt = _this.resilience.begin();
+        }
+        return axios.request(axiosConfig).then(function(response) {
+          if (attempt && !isDownload) attempt.success();
+          return response;
+        }, function(error) {
+          if (attempt) {
+            if (axios.isCancel(error)) {
+              attempt.neutral();
+            } else if (error.response) {
+              attempt.success();
+            } else if (error.request || error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
+              attempt.failure();
+            } else {
+              attempt.neutral();
+            }
+          }
+          throw error;
+        });
+      } catch (error) {
+        if (attempt) attempt.neutral();
+        return Promise.reject(error);
+      }
+    }
 
     // Use module-level connection pooling with keepAlive
     if (useProxy && (proxyAddress != null && proxyAddress != '')) {
@@ -769,9 +833,6 @@ const agentPool = new Map();
       axiosConfig.headers[key] = headerParams[`${key}`];
     }
 
-    // set request timeout
-    axiosConfig.timeout = this.timeout;
-
     var contentType = this.jsonPreferredMime(contentTypes);
     var contentTypeHeaderValue = '';
     if (contentType) {
@@ -812,14 +873,59 @@ const agentPool = new Map();
         }
 
         var fs = require('fs');
-        var stream = fs.createWriteStream(this.downloadFilePath);
+        var stream;
+        var downloadFilePath = this.downloadFilePath;
         axiosConfig.method = 'GET';
         axiosConfig.responseType = 'stream';
         axiosConfig.url = requestTarget;
-        axiosConfig.cancelToken = source.token;
-
-        axios.request(axiosConfig).then(function(response) {
-          response.data.pipe(stream);
+        axiosConfig.timeout = 30000;
+        sendRequest(true).then(function(response) {
+          var responseStream = response.data;
+          var streamFailed = false;
+          responseStream.on('error', function(error) {
+            streamFailed = true;
+            if (attempt) {
+              if (axios.isCancel(error) || controller.signal.aborted) attempt.neutral();
+              else attempt.failure();
+            }
+            if (stream) stream.destroy();
+            if (!axios.isCancel(error) && !controller.signal.aborted) {
+              _this.logger.error('Download stream failed: ' + error.message);
+            }
+          });
+          responseStream.on('close', function() {
+            if (!responseStream.readableEnded) {
+              if (attempt) {
+                if (controller.signal.aborted) attempt.neutral();
+                else attempt.failure();
+              }
+              if (stream) stream.destroy();
+              if (!streamFailed && !controller.signal.aborted) {
+                _this.logger.error('Download stream closed before completion.');
+              }
+            }
+          });
+          try {
+            stream = fs.createWriteStream(downloadFilePath);
+          } catch (error) {
+            streamFailed = true;
+            if (attempt) attempt.neutral();
+            responseStream.destroy();
+            throw error;
+          }
+          stream.on('finish', function() {
+            if (attempt) attempt.success();
+          });
+          stream.on('error', function(error) {
+            streamFailed = true;
+            if (attempt) attempt.neutral();
+            responseStream.destroy();
+            _this.logger.error('Download file failed: ' + error.message);
+          });
+          stream.on('close', function() {
+            if (attempt && !stream.writableFinished) attempt.neutral();
+          });
+          responseStream.pipe(stream);
           // Body is streamed to the file; blank it so the shared translator yields the same response
           // shape as every other API without JSON.stringify'ing the stream.
           response.data = '';
@@ -827,7 +933,11 @@ const agentPool = new Map();
             callback(null, null, _this.translateResponse(response));
           }
         }).catch(function(error, response) {
-          stream.destroy();
+          if (attempt) attempt.neutral();
+          if (stream) stream.destroy();
+          if (axios.isCancel(error) && cancelReason !== undefined) {
+            error.message = cancelReason;
+          }
           var userError = {};
           if (error.code && error.code == "ECONNREFUSED") {
             userError = _this.translateProxyIssue(error);
@@ -842,11 +952,13 @@ const agentPool = new Map();
           }
           if (callback) {
             callback(userError, null, response);
+          } else {
+            _this.logger.error('Download request failed: ' + error.message);
           }
         });
 
         // Download handled above; return so the bottom request is not issued a second time.
-        return;
+        return source;
       }
     }
 
@@ -867,7 +979,10 @@ const agentPool = new Map();
 
     axiosConfig.url = requestTarget;
 
-    axios.request(axiosConfig).then(function(response) {
+    // set request timeout
+    axiosConfig.timeout = this.timeout;
+    
+    sendRequest(false).then(function(response) {
       // Properly wait for the decryption to complete before proceeding
       MLEUtility.checkAndDecryptEncryptedResponse(response.data, _this.merchantConfig)
         .then(function(decryptedData) {
@@ -890,8 +1005,9 @@ const agentPool = new Map();
           }
         });
     }).catch(function(error, response) {
-      source.cancel('Stream ended.');
-
+      if (axios.isCancel(error) && cancelReason !== undefined) {
+        error.message = cancelReason;
+      }
       
       var handleError = function() {
         var userError = {};
@@ -907,7 +1023,11 @@ const agentPool = new Map();
           response = userError.response;
         }
 
-        callback(userError, null, response);
+        if (callback) {
+          callback(userError, null, response);
+        } else {
+          _this.logger.error('Request failed: ' + error.message);
+        }
       };
 
       // Connection/network errors (e.g. ECONNREFUSED, ETIMEDOUT, ENOTFOUND) never receive an
@@ -931,6 +1051,11 @@ const agentPool = new Map();
         handleError();
       }
     });
+
+    // Returns cancellation source to merchant so they can:
+    // handle.cancel('reason') when their request deadline expires, preventing orphaned work
+    // and allowing the SDK to shed load quickly without exhausting thread pools.
+    return source;
 
   };
 

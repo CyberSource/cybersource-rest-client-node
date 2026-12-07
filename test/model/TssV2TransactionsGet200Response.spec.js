@@ -212,6 +212,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property acquirerInformation (base name: "acquirerInformation")', function() {
+      // uncomment below and update the code to test the property acquirerInformation
+      //var instane = new CyberSource.TssV2TransactionsGet200Response();
+      //expect(instance).to.be();
+    });
+
     it('should have the property recurringPaymentInformation (base name: "recurringPaymentInformation")', function() {
       // uncomment below and update the code to test the property recurringPaymentInformation
       //var instane = new CyberSource.TssV2TransactionsGet200Response();

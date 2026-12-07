@@ -74,6 +74,7 @@ git checkout ..\test\model\UnauthorizedClientError.spec.js 2>nul || echo Warning
 git checkout ..\test\authentication\LoggingUtilities.spec.js 2>nul || echo Warning: Could not restore LoggingUtilities.spec.js
 git checkout ..\test\authentication\JWTResponseMleAlg.spec.js 2>nul || echo Warning: Could not restore JWTResponseMleAlg.spec.js
 git checkout ..\test\authentication\MLERequestEncryption.spec.js 2>nul || echo Warning: Could not restore MLERequestEncryption.spec.js
+git checkout ..\test\ApiClient.spec.js 2>nul || echo Warning: Could not restore ApiClient.spec.js
 
 pause
 exit /b 0

@@ -53,6 +53,7 @@
 
 
 
+
   };
 
   /**
@@ -68,6 +69,9 @@
 
       if (data.hasOwnProperty('merchantCustomerId')) {
         obj['merchantCustomerId'] = ApiClient.convertToType(data['merchantCustomerId'], 'String');
+      }
+      if (data.hasOwnProperty('customerAccountId')) {
+        obj['customerAccountId'] = ApiClient.convertToType(data['customerAccountId'], 'String');
       }
       if (data.hasOwnProperty('vatRegistrationNumber')) {
         obj['vatRegistrationNumber'] = ApiClient.convertToType(data['vatRegistrationNumber'], 'String');
@@ -93,6 +97,11 @@
    * @member {String} merchantCustomerId
    */
   exports.prototype['merchantCustomerId'] = undefined;
+  /**
+   * Your identifier for the customer, used to identify the customer account associated with the transaction. 
+   * @member {String} customerAccountId
+   */
+  exports.prototype['customerAccountId'] = undefined;
   /**
    * Customer's government-assigned tax identification number.  #### Tax Calculation Optional for international and value added taxes only. Not applicable to U.S. and Canadian taxes. 
    * @member {String} vatRegistrationNumber

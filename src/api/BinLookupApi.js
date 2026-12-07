@@ -96,7 +96,7 @@
       var returnType = GetAccountInfoResponse;
 
       //check isMLE for an api method 'this.getAccountInfo'
-      var inboundMLEStatus = 'false';
+      var inboundMLEStatus = 'optional';
       var isMLEForApi = MLEUtility.checkIsMLEForAPI(this.apiClient.merchantConfig, inboundMLEStatus, 'getAccountInfo');
       const isResponseMLEForApi = MLEUtility.checkIsResponseMLEForAPI(this.apiClient.merchantConfig, ['getAccountInfo']);
 

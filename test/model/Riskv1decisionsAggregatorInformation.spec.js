@@ -56,8 +56,8 @@
       //expect(instance).to.be.a(CyberSource.Riskv1decisionsAggregatorInformation);
     });
 
-    it('should have the property serviceProviderName (base name: "serviceProviderName")', function() {
-      // uncomment below and update the code to test the property serviceProviderName
+    it('should have the property serviceProvidername (base name: "serviceProvidername")', function() {
+      // uncomment below and update the code to test the property serviceProvidername
       //var instane = new CyberSource.Riskv1decisionsAggregatorInformation();
       //expect(instance).to.be();
     });

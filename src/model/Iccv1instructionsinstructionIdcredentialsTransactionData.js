@@ -112,12 +112,12 @@
    */
   exports.prototype['clientReferenceInformation'] = undefined;
   /**
-   * Mandate Reference Data.
+   * (Conditional) Mandate Reference Data.   Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. 
    * @member {Array.<module:model/Iccv1instructionsinstructionIdcredentialsMandateReferenceData>} mandateReferenceData
    */
   exports.prototype['mandateReferenceData'] = undefined;
   /**
-   * (Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - `PURCHASE` (Default)   - `BILL_PAYMENT`   - `MONEY_TRANSFER`   - `DISBURSEMENT`   - `P2P` 
+   * (Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - `PURCHASE` (Default)   - `BILL_PAYMENT`   - `MONEY_TRANSFER`   - `DISBURSEMENT`   - `P2P`    Ignored for purchase intents created with Credentials for instruction. 
    * @member {String} type
    */
   exports.prototype['type'] = undefined;
@@ -126,17 +126,17 @@
    */
   exports.prototype['orderInformation'] = undefined;
   /**
-   * (Conditional) URL of the payment service provider.
+   * (Conditional) URL of the payment service provider. Ignored for purchase intents created with Credentials for instruction.
    * @member {String} paymentServiceProviderUrl
    */
   exports.prototype['paymentServiceProviderUrl'] = undefined;
   /**
-   * (Conditional) Name of the payment service provider.
+   * (Conditional) Name of the payment service provider. Ignored for purchase intents created with Credentials for instruction.
    * @member {String} paymentServiceProviderName
    */
   exports.prototype['paymentServiceProviderName'] = undefined;
   /**
-   * (Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase.
+   * (Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase. Ignored for purchase intents created with Credentials for instruction.
    * @member {String} merchantOrderId
    */
   exports.prototype['merchantOrderId'] = undefined;
@@ -149,6 +149,7 @@
    */
   exports.prototype['paymentOptions'] = undefined;
   /**
+   * (Optional) Ignored for purchase intents created with Credentials for instruction.
    * @member {Array.<module:model/Iccv1instructionsinstructionIdcredentialsAttachments>} attachments
    */
   exports.prototype['attachments'] = undefined;

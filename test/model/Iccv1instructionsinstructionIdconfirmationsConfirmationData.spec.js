@@ -62,6 +62,18 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property mandateReferenceData (base name: "mandateReferenceData")', function() {
+      // uncomment below and update the code to test the property mandateReferenceData
+      //var instane = new CyberSource.Iccv1instructionsinstructionIdconfirmationsConfirmationData();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property encryptedPurchaseData (base name: "encryptedPurchaseData")', function() {
+      // uncomment below and update the code to test the property encryptedPurchaseData
+      //var instane = new CyberSource.Iccv1instructionsinstructionIdconfirmationsConfirmationData();
+      //expect(instance).to.be();
+    });
+
     it('should have the property orderInformation (base name: "orderInformation")', function() {
       // uncomment below and update the code to test the property orderInformation
       //var instane = new CyberSource.Iccv1instructionsinstructionIdconfirmationsConfirmationData();

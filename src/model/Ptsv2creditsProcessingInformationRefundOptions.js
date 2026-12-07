@@ -49,6 +49,7 @@
 
 
 
+
   };
 
   /**
@@ -68,6 +69,9 @@
       if (data.hasOwnProperty('reconciliationIdAlternate')) {
         obj['reconciliationIdAlternate'] = ApiClient.convertToType(data['reconciliationIdAlternate'], 'String');
       }
+      if (data.hasOwnProperty('skipFastRefund')) {
+        obj['skipFastRefund'] = ApiClient.convertToType(data['skipFastRefund'], 'Boolean');
+      }
     }
     return obj;
   }
@@ -82,6 +86,11 @@
    * @member {String} reconciliationIdAlternate
    */
   exports.prototype['reconciliationIdAlternate'] = undefined;
+  /**
+   * Indicates whether to skip fast refund processing for this credit request.  Applicable to follow-on refunds for merchants in India that use VPC processors.  Possible values: - `true`: Process the refund as a standard batch file refund. - `false`: Process the refund as a fast refund. 
+   * @member {Boolean} skipFastRefund
+   */
+  exports.prototype['skipFastRefund'] = undefined;
 
 
 

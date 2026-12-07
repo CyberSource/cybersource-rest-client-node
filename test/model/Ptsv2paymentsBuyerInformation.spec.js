@@ -62,6 +62,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property customerAccountId (base name: "customerAccountId")', function() {
+      // uncomment below and update the code to test the property customerAccountId
+      //var instane = new CyberSource.Ptsv2paymentsBuyerInformation();
+      //expect(instance).to.be();
+    });
+
     it('should have the property dateOfBirth (base name: "dateOfBirth")', function() {
       // uncomment below and update the code to test the property dateOfBirth
       //var instane = new CyberSource.Ptsv2paymentsBuyerInformation();

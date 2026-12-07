@@ -44,12 +44,14 @@
    * Decline Threshold data. Defines the maximum transaction amount the consumer is willing to authorize under this mandate.
    * @alias module:model/Iccv1instructionsDeclineThreshold
    * @class
+   * @param amount {String} (Required) Transaction Decline Threshold amount.
+   * @param currencyCode {String} (Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed.
    */
-  var exports = function() {
+  var exports = function(amount, currencyCode) {
     var _this = this;
 
-
-
+    _this['amount'] = amount;
+    _this['currencyCode'] = currencyCode;
   };
 
   /**
@@ -74,12 +76,12 @@
   }
 
   /**
-   * Transaction Decline Threshold amount.
+   * (Required) Transaction Decline Threshold amount.
    * @member {String} amount
    */
   exports.prototype['amount'] = undefined;
   /**
-   * ISO 4217 currency code. Currency in which the Transaction Decline Threshold amount is expressed.
+   * (Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed.
    * @member {String} currencyCode
    */
   exports.prototype['currencyCode'] = undefined;

@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod'], factory);
+    define(['ApiClient', 'model/Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation', 'model/Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation', 'model/Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod'));
+    module.exports = factory(require('../ApiClient'), require('./Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation'), require('./Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation'), require('./Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.Ucv1sessionsPaymentConfigurationsPAYPAL = factory(root.CyberSource.ApiClient, root.CyberSource.Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod);
+    root.CyberSource.Ucv1sessionsPaymentConfigurationsPAYPAL = factory(root.CyberSource.ApiClient, root.CyberSource.Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation, root.CyberSource.Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation, root.CyberSource.Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod);
   }
-}(this, function(ApiClient, Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod) {
+}(this, function(ApiClient, Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation, Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation, Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod) {
   'use strict';
 
 
@@ -46,6 +46,8 @@
    */
   var exports = function() {
     var _this = this;
+
+
 
 
 
@@ -72,6 +74,12 @@
       if (data.hasOwnProperty('industryType')) {
         obj['industryType'] = ApiClient.convertToType(data['industryType'], 'String');
       }
+      if (data.hasOwnProperty('senderInformation')) {
+        obj['senderInformation'] = Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation.constructFromObject(data['senderInformation']);
+      }
+      if (data.hasOwnProperty('merchantInformation')) {
+        obj['merchantInformation'] = Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation.constructFromObject(data['merchantInformation']);
+      }
     }
     return obj;
   }
@@ -90,6 +98,14 @@
    * @member {String} industryType
    */
   exports.prototype['industryType'] = undefined;
+  /**
+   * @member {module:model/Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation} senderInformation
+   */
+  exports.prototype['senderInformation'] = undefined;
+  /**
+   * @member {module:model/Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation} merchantInformation
+   */
+  exports.prototype['merchantInformation'] = undefined;
 
 
 

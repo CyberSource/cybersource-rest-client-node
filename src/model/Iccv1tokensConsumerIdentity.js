@@ -41,11 +41,11 @@
 
   /**
    * Constructs a new <code>Iccv1tokensConsumerIdentity</code>.
-   * Consumer Identity data. Identifies the consumer using an email address or phone number.
+   * Consumer Identity data. Identifies the consumer by email address, phone number, or user name when enrolling a card (Enroll a card, inline enrollment in Autofill transaction, or Credentials for instruction). Not accepted on Initiate, Update, or Cancel a purchase intent.
    * @alias module:model/Iccv1tokensConsumerIdentity
    * @class
-   * @param identityType {String} Type of Consumer Identity transmitted or collected.   Possible values:     - `EMAIL_ADDRESS`   - `MOBILE_PHONE_NUMBER` 
-   * @param identityValue {String} Consumer Identity value that corresponds to the Consumer Identity Type.
+   * @param identityType {String} (Required) Type of Consumer Identity transmitted or collected.   Possible values:     - `EMAIL_ADDRESS`   - `MOBILE_PHONE_NUMBER`   - `USER_NAME` 
+   * @param identityValue {String} (Required) Consumer Identity value that corresponds to the Consumer Identity Type.
    */
   var exports = function(identityType, identityValue) {
     var _this = this;
@@ -84,22 +84,22 @@
   }
 
   /**
-   * Type of Consumer Identity transmitted or collected.   Possible values:     - `EMAIL_ADDRESS`   - `MOBILE_PHONE_NUMBER` 
+   * (Required) Type of Consumer Identity transmitted or collected.   Possible values:     - `EMAIL_ADDRESS`   - `MOBILE_PHONE_NUMBER`   - `USER_NAME` 
    * @member {String} identityType
    */
   exports.prototype['identityType'] = undefined;
   /**
-   * Consumer Identity value that corresponds to the Consumer Identity Type.
+   * (Required) Consumer Identity value that corresponds to the Consumer Identity Type.
    * @member {String} identityValue
    */
   exports.prototype['identityValue'] = undefined;
   /**
-   * Identity provider of the Consumer Identity.   Possible values:     - `VISA`   - `PARTNER` (Default) 
+   * (Optional) Identity provider of the Consumer Identity.   Possible values:     - `VISA`   - `PARTNER` (Default) 
    * @member {String} identityProvider
    */
   exports.prototype['identityProvider'] = undefined;
   /**
-   * Domain Name/URL(iss) of the Identity provider of the Consumer Identity.
+   * (Optional) Domain Name/URL(iss) of the Identity provider of the Consumer Identity.
    * @member {String} identityProviderUrl
    */
   exports.prototype['identityProviderUrl'] = undefined;

@@ -3,8 +3,9 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**merchantId** | **String** | Reference identifier of the Merchant | [optional] 
-**merchantName** | **String** | Merchant name | [optional] 
-**categoryCode** | **String** | Merchant Category Code (MCC). Describes the merchant's type of business, product or service | [optional] 
+**merchantId** | **String** | (Optional) Reference identifier of the Merchant | [optional] 
+**merchantName** | **String** | (Optional) Merchant name | [optional] 
+**categoryCode** | **String** | (Optional) Merchant Category Code (MCC). Describes the merchant's type of business, product or service. Ignored for purchase intents created with Credentials for instruction. | [optional] 
+**merchantDescriptor** | [**Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor**](Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor.md) |  | [optional] 
 
 

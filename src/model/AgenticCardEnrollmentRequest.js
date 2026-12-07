@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Iccv1tokensAssuranceData', 'model/Iccv1tokensBillTo', 'model/Iccv1tokensBuyerInformation', 'model/Iccv1tokensConsentData', 'model/Iccv1tokensConsumerIdentity', 'model/Iccv1tokensDeviceInformation', 'model/Iccv1tokensEnrollmentReferenceData', 'model/Iccv1tokensPaymentInformation'], factory);
+    define(['ApiClient', 'model/Iccv1tokensAssuranceData', 'model/Iccv1tokensBillTo', 'model/Iccv1tokensBuyerInformation', 'model/Iccv1tokensConsentData', 'model/Iccv1tokensConsumerIdentity', 'model/Iccv1tokensEnrollDeviceInformation', 'model/Iccv1tokensEnrollPaymentInformation', 'model/Iccv1tokensEnrollmentReferenceData'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Iccv1tokensAssuranceData'), require('./Iccv1tokensBillTo'), require('./Iccv1tokensBuyerInformation'), require('./Iccv1tokensConsentData'), require('./Iccv1tokensConsumerIdentity'), require('./Iccv1tokensDeviceInformation'), require('./Iccv1tokensEnrollmentReferenceData'), require('./Iccv1tokensPaymentInformation'));
+    module.exports = factory(require('../ApiClient'), require('./Iccv1tokensAssuranceData'), require('./Iccv1tokensBillTo'), require('./Iccv1tokensBuyerInformation'), require('./Iccv1tokensConsentData'), require('./Iccv1tokensConsumerIdentity'), require('./Iccv1tokensEnrollDeviceInformation'), require('./Iccv1tokensEnrollPaymentInformation'), require('./Iccv1tokensEnrollmentReferenceData'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.AgenticCardEnrollmentRequest = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1tokensAssuranceData, root.CyberSource.Iccv1tokensBillTo, root.CyberSource.Iccv1tokensBuyerInformation, root.CyberSource.Iccv1tokensConsentData, root.CyberSource.Iccv1tokensConsumerIdentity, root.CyberSource.Iccv1tokensDeviceInformation, root.CyberSource.Iccv1tokensEnrollmentReferenceData, root.CyberSource.Iccv1tokensPaymentInformation);
+    root.CyberSource.AgenticCardEnrollmentRequest = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1tokensAssuranceData, root.CyberSource.Iccv1tokensBillTo, root.CyberSource.Iccv1tokensBuyerInformation, root.CyberSource.Iccv1tokensConsentData, root.CyberSource.Iccv1tokensConsumerIdentity, root.CyberSource.Iccv1tokensEnrollDeviceInformation, root.CyberSource.Iccv1tokensEnrollPaymentInformation, root.CyberSource.Iccv1tokensEnrollmentReferenceData);
   }
-}(this, function(ApiClient, Iccv1tokensAssuranceData, Iccv1tokensBillTo, Iccv1tokensBuyerInformation, Iccv1tokensConsentData, Iccv1tokensConsumerIdentity, Iccv1tokensDeviceInformation, Iccv1tokensEnrollmentReferenceData, Iccv1tokensPaymentInformation) {
+}(this, function(ApiClient, Iccv1tokensAssuranceData, Iccv1tokensBillTo, Iccv1tokensBuyerInformation, Iccv1tokensConsentData, Iccv1tokensConsumerIdentity, Iccv1tokensEnrollDeviceInformation, Iccv1tokensEnrollPaymentInformation, Iccv1tokensEnrollmentReferenceData) {
   'use strict';
 
 
@@ -43,14 +43,15 @@
    * Constructs a new <code>AgenticCardEnrollmentRequest</code>.
    * @alias module:model/AgenticCardEnrollmentRequest
    * @class
-   * @param clientCorrelationId {String} Client Correlation Id used during the tokenization or during FIDO assertion.
-   * @param deviceInformation {module:model/Iccv1tokensDeviceInformation} 
+   * @param clientCorrelationId {String} (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
+   * @param deviceInformation {module:model/Iccv1tokensEnrollDeviceInformation} 
    * @param buyerInformation {module:model/Iccv1tokensBuyerInformation} 
    * @param billTo {module:model/Iccv1tokensBillTo} 
    * @param consumerIdentity {module:model/Iccv1tokensConsumerIdentity} 
-   * @param paymentInformation {module:model/Iccv1tokensPaymentInformation} 
+   * @param paymentInformation {module:model/Iccv1tokensEnrollPaymentInformation} 
+   * @param enrollmentReferenceData {module:model/Iccv1tokensEnrollmentReferenceData} 
    */
-  var exports = function(clientCorrelationId, deviceInformation, buyerInformation, billTo, consumerIdentity, paymentInformation) {
+  var exports = function(clientCorrelationId, deviceInformation, buyerInformation, billTo, consumerIdentity, paymentInformation, enrollmentReferenceData) {
     var _this = this;
 
     _this['clientCorrelationId'] = clientCorrelationId;
@@ -59,7 +60,7 @@
     _this['billTo'] = billTo;
     _this['consumerIdentity'] = consumerIdentity;
     _this['paymentInformation'] = paymentInformation;
-
+    _this['enrollmentReferenceData'] = enrollmentReferenceData;
 
 
   };
@@ -79,7 +80,7 @@
         obj['clientCorrelationId'] = ApiClient.convertToType(data['clientCorrelationId'], 'String');
       }
       if (data.hasOwnProperty('deviceInformation')) {
-        obj['deviceInformation'] = Iccv1tokensDeviceInformation.constructFromObject(data['deviceInformation']);
+        obj['deviceInformation'] = Iccv1tokensEnrollDeviceInformation.constructFromObject(data['deviceInformation']);
       }
       if (data.hasOwnProperty('buyerInformation')) {
         obj['buyerInformation'] = Iccv1tokensBuyerInformation.constructFromObject(data['buyerInformation']);
@@ -91,7 +92,7 @@
         obj['consumerIdentity'] = Iccv1tokensConsumerIdentity.constructFromObject(data['consumerIdentity']);
       }
       if (data.hasOwnProperty('paymentInformation')) {
-        obj['paymentInformation'] = Iccv1tokensPaymentInformation.constructFromObject(data['paymentInformation']);
+        obj['paymentInformation'] = Iccv1tokensEnrollPaymentInformation.constructFromObject(data['paymentInformation']);
       }
       if (data.hasOwnProperty('enrollmentReferenceData')) {
         obj['enrollmentReferenceData'] = Iccv1tokensEnrollmentReferenceData.constructFromObject(data['enrollmentReferenceData']);
@@ -107,12 +108,12 @@
   }
 
   /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @member {String} clientCorrelationId
    */
   exports.prototype['clientCorrelationId'] = undefined;
   /**
-   * @member {module:model/Iccv1tokensDeviceInformation} deviceInformation
+   * @member {module:model/Iccv1tokensEnrollDeviceInformation} deviceInformation
    */
   exports.prototype['deviceInformation'] = undefined;
   /**
@@ -128,7 +129,7 @@
    */
   exports.prototype['consumerIdentity'] = undefined;
   /**
-   * @member {module:model/Iccv1tokensPaymentInformation} paymentInformation
+   * @member {module:model/Iccv1tokensEnrollPaymentInformation} paymentInformation
    */
   exports.prototype['paymentInformation'] = undefined;
   /**
@@ -136,12 +137,12 @@
    */
   exports.prototype['enrollmentReferenceData'] = undefined;
   /**
-   * Assurance data.
+   * (Optional) Assurance data.
    * @member {Array.<module:model/Iccv1tokensAssuranceData>} assuranceData
    */
   exports.prototype['assuranceData'] = undefined;
   /**
-   * Consent data.
+   * (Optional) Consent data.
    * @member {Array.<module:model/Iccv1tokensConsentData>} consentData
    */
   exports.prototype['consentData'] = undefined;

@@ -41,7 +41,7 @@
 
   /**
    * Constructs a new <code>Iccv1tokensPaymentInformationPaymentInstrument</code>.
-   * Payment Instrument data.
+   * (Conditional) Payment Instrument data. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided.
    * @alias module:model/Iccv1tokensPaymentInformationPaymentInstrument
    * @class
    */
@@ -70,7 +70,7 @@
   }
 
   /**
-   * Unique identifier for the Payment Instrument token used in the transaction.
+   * (Optional) Unique identifier for the Payment Instrument token used in the transaction.
    * @member {String} id
    */
   exports.prototype['id'] = undefined;

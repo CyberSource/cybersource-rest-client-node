@@ -70,7 +70,7 @@
   }
 
   /**
-   * Authentication Context action.
+   * (Optional) Authentication Context action.
    * @member {String} action
    */
   exports.prototype['action'] = undefined;

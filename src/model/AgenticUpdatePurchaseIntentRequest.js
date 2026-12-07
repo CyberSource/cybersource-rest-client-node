@@ -43,11 +43,11 @@
    * Constructs a new <code>AgenticUpdatePurchaseIntentRequest</code>.
    * @alias module:model/AgenticUpdatePurchaseIntentRequest
    * @class
-   * @param clientCorrelationId {String} Client Correlation Id used during the tokenization or during FIDO assertion.
+   * @param clientCorrelationId {String} (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @param paymentInformation {module:model/Iccv1tokensPaymentInformation} 
    * @param deviceInformation {module:model/Iccv1tokensDeviceInformation} 
-   * @param assuranceData {Array.<module:model/Iccv1tokensAssuranceData>} Assurance data.
-   * @param mandates {Array.<module:model/Iccv1instructionsMandates>} 
+   * @param assuranceData {Array.<module:model/Iccv1tokensAssuranceData>} (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
+   * @param mandates {Array.<module:model/Iccv1instructionsMandates>} (Required) Mandate data.
    */
   var exports = function(clientCorrelationId, paymentInformation, deviceInformation, assuranceData, mandates) {
     var _this = this;
@@ -98,7 +98,7 @@
   }
 
   /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @member {String} clientCorrelationId
    */
   exports.prototype['clientCorrelationId'] = undefined;
@@ -111,11 +111,12 @@
    */
   exports.prototype['deviceInformation'] = undefined;
   /**
-   * Assurance data.
+   * (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
    * @member {Array.<module:model/Iccv1tokensAssuranceData>} assuranceData
    */
   exports.prototype['assuranceData'] = undefined;
   /**
+   * (Required) Mandate data.
    * @member {Array.<module:model/Iccv1instructionsMandates>} mandates
    */
   exports.prototype['mandates'] = undefined;
@@ -124,7 +125,7 @@
    */
   exports.prototype['buyerInformation'] = undefined;
   /**
-   * Recap - A summary or condensed version of user prompts that leads to the purchase.
+   * (Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.
    * @member {String} consumerPrompt
    */
   exports.prototype['consumerPrompt'] = undefined;

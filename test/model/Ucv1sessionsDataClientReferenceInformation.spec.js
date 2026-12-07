@@ -80,6 +80,18 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property reconciliationId (base name: "reconciliationId")', function() {
+      // uncomment below and update the code to test the property reconciliationId
+      //var instane = new CyberSource.Ucv1sessionsDataClientReferenceInformation();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property apiKey (base name: "apiKey")', function() {
+      // uncomment below and update the code to test the property apiKey
+      //var instane = new CyberSource.Ucv1sessionsDataClientReferenceInformation();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

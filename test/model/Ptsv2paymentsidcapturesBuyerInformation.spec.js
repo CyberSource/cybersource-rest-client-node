@@ -62,6 +62,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property customerAccountId (base name: "customerAccountId")', function() {
+      // uncomment below and update the code to test the property customerAccountId
+      //var instane = new CyberSource.Ptsv2paymentsidcapturesBuyerInformation();
+      //expect(instance).to.be();
+    });
+
     it('should have the property vatRegistrationNumber (base name: "vatRegistrationNumber")', function() {
       // uncomment below and update the code to test the property vatRegistrationNumber
       //var instane = new CyberSource.Ptsv2paymentsidcapturesBuyerInformation();

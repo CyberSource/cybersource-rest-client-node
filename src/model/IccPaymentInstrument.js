@@ -41,7 +41,7 @@
 
   /**
    * Constructs a new <code>IccPaymentInstrument</code>.
-   * Details of the PAN associated with the enrolled card. Contains processor verification results.
+   * (Optional) Ignored for purchase intents created with Credentials for instruction.
    * @alias module:model/IccPaymentInstrument
    * @class
    */

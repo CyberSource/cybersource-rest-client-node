@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Iccv1instructionsMandates', 'model/Iccv1tokensAssuranceData', 'model/Iccv1tokensBuyerInformation', 'model/Iccv1tokensDeviceInformation', 'model/Iccv1tokensPaymentInformation'], factory);
+    define(['ApiClient', 'model/Iccv1autofillConsumer', 'model/Iccv1instructionsMandates', 'model/Iccv1tokensAssuranceData', 'model/Iccv1tokensBuyerInformation', 'model/Iccv1tokensDeviceInformation', 'model/Iccv1tokensPaymentInformation'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Iccv1instructionsMandates'), require('./Iccv1tokensAssuranceData'), require('./Iccv1tokensBuyerInformation'), require('./Iccv1tokensDeviceInformation'), require('./Iccv1tokensPaymentInformation'));
+    module.exports = factory(require('../ApiClient'), require('./Iccv1autofillConsumer'), require('./Iccv1instructionsMandates'), require('./Iccv1tokensAssuranceData'), require('./Iccv1tokensBuyerInformation'), require('./Iccv1tokensDeviceInformation'), require('./Iccv1tokensPaymentInformation'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.AgenticCreatePurchaseIntentRequest = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1instructionsMandates, root.CyberSource.Iccv1tokensAssuranceData, root.CyberSource.Iccv1tokensBuyerInformation, root.CyberSource.Iccv1tokensDeviceInformation, root.CyberSource.Iccv1tokensPaymentInformation);
+    root.CyberSource.AgenticCreatePurchaseIntentRequest = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1autofillConsumer, root.CyberSource.Iccv1instructionsMandates, root.CyberSource.Iccv1tokensAssuranceData, root.CyberSource.Iccv1tokensBuyerInformation, root.CyberSource.Iccv1tokensDeviceInformation, root.CyberSource.Iccv1tokensPaymentInformation);
   }
-}(this, function(ApiClient, Iccv1instructionsMandates, Iccv1tokensAssuranceData, Iccv1tokensBuyerInformation, Iccv1tokensDeviceInformation, Iccv1tokensPaymentInformation) {
+}(this, function(ApiClient, Iccv1autofillConsumer, Iccv1instructionsMandates, Iccv1tokensAssuranceData, Iccv1tokensBuyerInformation, Iccv1tokensDeviceInformation, Iccv1tokensPaymentInformation) {
   'use strict';
 
 
@@ -43,11 +43,11 @@
    * Constructs a new <code>AgenticCreatePurchaseIntentRequest</code>.
    * @alias module:model/AgenticCreatePurchaseIntentRequest
    * @class
-   * @param clientCorrelationId {String} Client Correlation Id used during the tokenization or during FIDO assertion.
+   * @param clientCorrelationId {String} (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @param paymentInformation {module:model/Iccv1tokensPaymentInformation} 
    * @param deviceInformation {module:model/Iccv1tokensDeviceInformation} 
-   * @param assuranceData {Array.<module:model/Iccv1tokensAssuranceData>} Assurance data.
-   * @param mandates {Array.<module:model/Iccv1instructionsMandates>} Mandate data.
+   * @param assuranceData {Array.<module:model/Iccv1tokensAssuranceData>} (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
+   * @param mandates {Array.<module:model/Iccv1instructionsMandates>} (Required) Mandate data.
    */
   var exports = function(clientCorrelationId, paymentInformation, deviceInformation, assuranceData, mandates) {
     var _this = this;
@@ -57,6 +57,7 @@
     _this['deviceInformation'] = deviceInformation;
     _this['assuranceData'] = assuranceData;
     _this['mandates'] = mandates;
+
 
 
 
@@ -91,6 +92,9 @@
       if (data.hasOwnProperty('buyerInformation')) {
         obj['buyerInformation'] = Iccv1tokensBuyerInformation.constructFromObject(data['buyerInformation']);
       }
+      if (data.hasOwnProperty('consumer')) {
+        obj['consumer'] = Iccv1autofillConsumer.constructFromObject(data['consumer']);
+      }
       if (data.hasOwnProperty('isRecurring')) {
         obj['isRecurring'] = ApiClient.convertToType(data['isRecurring'], 'Boolean');
       }
@@ -102,7 +106,7 @@
   }
 
   /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @member {String} clientCorrelationId
    */
   exports.prototype['clientCorrelationId'] = undefined;
@@ -115,12 +119,12 @@
    */
   exports.prototype['deviceInformation'] = undefined;
   /**
-   * Assurance data.
+   * (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
    * @member {Array.<module:model/Iccv1tokensAssuranceData>} assuranceData
    */
   exports.prototype['assuranceData'] = undefined;
   /**
-   * Mandate data.
+   * (Required) Mandate data.
    * @member {Array.<module:model/Iccv1instructionsMandates>} mandates
    */
   exports.prototype['mandates'] = undefined;
@@ -129,12 +133,16 @@
    */
   exports.prototype['buyerInformation'] = undefined;
   /**
-   * Indicates whether the transaction is recurring. Default value is false.
+   * @member {module:model/Iccv1autofillConsumer} consumer
+   */
+  exports.prototype['consumer'] = undefined;
+  /**
+   * (Optional) Indicates whether the transaction is recurring. Default value is false.
    * @member {Boolean} isRecurring
    */
   exports.prototype['isRecurring'] = undefined;
   /**
-   * Recap - A summary or condensed version of user prompts that leads to the purchase.
+   * (Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.
    * @member {String} consumerPrompt
    */
   exports.prototype['consumerPrompt'] = undefined;

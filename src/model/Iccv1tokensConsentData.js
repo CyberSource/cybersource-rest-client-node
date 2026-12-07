@@ -43,11 +43,11 @@
    * Constructs a new <code>Iccv1tokensConsentData</code>.
    * @alias module:model/Iccv1tokensConsentData
    * @class
-   * @param id {String} Unique identifier for the consent.
-   * @param type {String} Type of the consent.   Possible value:     - `PERSONALIZATION` 
-   * @param source {String} Source of the consent.
-   * @param acceptedTime {String} Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
-   * @param effectiveUntil {String} Date and time until which the consent remains effective. UTC time in Unix epoch format.
+   * @param id {String} (Required) Unique identifier for the consent.
+   * @param type {String} (Required) Type of the consent.   Possible value:     - `PERSONALIZATION` 
+   * @param source {String} (Required) Source of the consent.
+   * @param acceptedTime {String} (Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
+   * @param effectiveUntil {String} (Required) Date and time until which the consent remains effective. UTC time in Unix epoch format.
    */
   var exports = function(id, type, source, acceptedTime, effectiveUntil) {
     var _this = this;
@@ -90,27 +90,27 @@
   }
 
   /**
-   * Unique identifier for the consent.
+   * (Required) Unique identifier for the consent.
    * @member {String} id
    */
   exports.prototype['id'] = undefined;
   /**
-   * Type of the consent.   Possible value:     - `PERSONALIZATION` 
+   * (Required) Type of the consent.   Possible value:     - `PERSONALIZATION` 
    * @member {String} type
    */
   exports.prototype['type'] = undefined;
   /**
-   * Source of the consent.
+   * (Required) Source of the consent.
    * @member {String} source
    */
   exports.prototype['source'] = undefined;
   /**
-   * Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
+   * (Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
    * @member {String} acceptedTime
    */
   exports.prototype['acceptedTime'] = undefined;
   /**
-   * Date and time until which the consent remains effective. UTC time in Unix epoch format.
+   * (Required) Date and time until which the consent remains effective. UTC time in Unix epoch format.
    * @member {String} effectiveUntil
    */
   exports.prototype['effectiveUntil'] = undefined;

@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['Authentication/MLEUtility', 'ApiClient', 'model/AccountValidationsRequest', 'model/BankAccountValidationResponse', 'model/InlineResponse4005', 'model/InlineResponse4032', 'model/InlineResponse4045', 'model/InlineResponse4222', 'model/InlineResponse5021'], factory);
+    define(['Authentication/MLEUtility', 'ApiClient', 'model/AccountValidationsRequest', 'model/BankAccountValidationResponse', 'model/InlineResponse4004', 'model/InlineResponse4032', 'model/InlineResponse4045', 'model/InlineResponse4222', 'model/InlineResponse5021'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/AccountValidationsRequest'), require('../model/BankAccountValidationResponse'), require('../model/InlineResponse4005'), require('../model/InlineResponse4032'), require('../model/InlineResponse4045'), require('../model/InlineResponse4222'), require('../model/InlineResponse5021'));
+    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/AccountValidationsRequest'), require('../model/BankAccountValidationResponse'), require('../model/InlineResponse4004'), require('../model/InlineResponse4032'), require('../model/InlineResponse4045'), require('../model/InlineResponse4222'), require('../model/InlineResponse5021'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.BankAccountValidationApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.AccountValidationsRequest, root.CyberSource.BankAccountValidationResponse, root.CyberSource.InlineResponse4005, root.CyberSource.InlineResponse4032, root.CyberSource.InlineResponse4045, root.CyberSource.InlineResponse4222, root.CyberSource.InlineResponse5021);
+    root.CyberSource.BankAccountValidationApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.AccountValidationsRequest, root.CyberSource.BankAccountValidationResponse, root.CyberSource.InlineResponse4004, root.CyberSource.InlineResponse4032, root.CyberSource.InlineResponse4045, root.CyberSource.InlineResponse4222, root.CyberSource.InlineResponse5021);
   }
-}(this, function(MLEUtility, ApiClient, AccountValidationsRequest, BankAccountValidationResponse, InlineResponse4005, InlineResponse4032, InlineResponse4045, InlineResponse4222, InlineResponse5021) {
+}(this, function(MLEUtility, ApiClient, AccountValidationsRequest, BankAccountValidationResponse, InlineResponse4004, InlineResponse4032, InlineResponse4045, InlineResponse4222, InlineResponse5021) {
   'use strict';
 
   /**

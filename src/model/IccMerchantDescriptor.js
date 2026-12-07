@@ -44,8 +44,8 @@
    * Merchant Descriptor data.
    * @alias module:model/IccMerchantDescriptor
    * @class
-   * @param country {String} ISO 3166-1 alpha-2 country code.
-   * @param url {String} Merchant URL.
+   * @param country {String} (Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant's own country — it is not derived from the consumer's IP address or device country.
+   * @param url {String} (Required) Merchant URL.
    */
   var exports = function(country, url) {
     var _this = this;
@@ -76,12 +76,12 @@
   }
 
   /**
-   * ISO 3166-1 alpha-2 country code.
+   * (Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant's own country — it is not derived from the consumer's IP address or device country.
    * @member {String} country
    */
   exports.prototype['country'] = undefined;
   /**
-   * Merchant URL.
+   * (Required) Merchant URL.
    * @member {String} url
    */
   exports.prototype['url'] = undefined;

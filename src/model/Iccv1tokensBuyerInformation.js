@@ -78,11 +78,12 @@
   }
 
   /**
-   * Reference identifier of the Consumer.
+   * (Optional) Reference identifier of the Consumer.
    * @member {String} merchantCustomerId
    */
   exports.prototype['merchantCustomerId'] = undefined;
   /**
+   * (Optional)
    * @member {Array.<module:model/Iccv1tokensBuyerInformationPersonalIdentification>} personalIdentification
    */
   exports.prototype['personalIdentification'] = undefined;

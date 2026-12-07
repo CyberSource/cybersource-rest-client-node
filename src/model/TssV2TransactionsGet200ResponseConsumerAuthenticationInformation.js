@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication'], factory);
+    define(['ApiClient', 'model/ConsumerAuthenticationInformationStrongAuthentication'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication'));
+    module.exports = factory(require('../ApiClient'), require('./ConsumerAuthenticationInformationStrongAuthentication'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.TssV2TransactionsGet200ResponseConsumerAuthenticationInformation = factory(root.CyberSource.ApiClient, root.CyberSource.TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication);
+    root.CyberSource.TssV2TransactionsGet200ResponseConsumerAuthenticationInformation = factory(root.CyberSource.ApiClient, root.CyberSource.ConsumerAuthenticationInformationStrongAuthentication);
   }
-}(this, function(ApiClient, TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication) {
+}(this, function(ApiClient, ConsumerAuthenticationInformationStrongAuthentication) {
   'use strict';
 
 
@@ -78,7 +78,7 @@
         obj['transactionId'] = ApiClient.convertToType(data['transactionId'], 'String');
       }
       if (data.hasOwnProperty('strongAuthentication')) {
-        obj['strongAuthentication'] = TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication.constructFromObject(data['strongAuthentication']);
+        obj['strongAuthentication'] = ConsumerAuthenticationInformationStrongAuthentication.constructFromObject(data['strongAuthentication']);
       }
     }
     return obj;
@@ -105,7 +105,7 @@
    */
   exports.prototype['transactionId'] = undefined;
   /**
-   * @member {module:model/TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication} strongAuthentication
+   * @member {module:model/ConsumerAuthenticationInformationStrongAuthentication} strongAuthentication
    */
   exports.prototype['strongAuthentication'] = undefined;
 

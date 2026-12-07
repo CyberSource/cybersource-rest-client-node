@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['Authentication/MLEUtility', 'ApiClient', 'model/InlineResponse4007', 'model/UcpCheckoutSessionResponse', 'model/UcpCompleteCheckoutRequest', 'model/UcpCreateCheckoutSessionRequest', 'model/UcpUpdateCheckoutSessionRequest'], factory);
+    define(['Authentication/MLEUtility', 'ApiClient', 'model/InlineResponse4006', 'model/UcpCheckoutSessionResponse', 'model/UcpCompleteCheckoutRequest', 'model/UcpCreateCheckoutSessionRequest', 'model/UcpUpdateCheckoutSessionRequest'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/InlineResponse4007'), require('../model/UcpCheckoutSessionResponse'), require('../model/UcpCompleteCheckoutRequest'), require('../model/UcpCreateCheckoutSessionRequest'), require('../model/UcpUpdateCheckoutSessionRequest'));
+    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/InlineResponse4006'), require('../model/UcpCheckoutSessionResponse'), require('../model/UcpCompleteCheckoutRequest'), require('../model/UcpCreateCheckoutSessionRequest'), require('../model/UcpUpdateCheckoutSessionRequest'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.UCPCheckoutApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.InlineResponse4007, root.CyberSource.UcpCheckoutSessionResponse, root.CyberSource.UcpCompleteCheckoutRequest, root.CyberSource.UcpCreateCheckoutSessionRequest, root.CyberSource.UcpUpdateCheckoutSessionRequest);
+    root.CyberSource.UCPCheckoutApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.InlineResponse4006, root.CyberSource.UcpCheckoutSessionResponse, root.CyberSource.UcpCompleteCheckoutRequest, root.CyberSource.UcpCreateCheckoutSessionRequest, root.CyberSource.UcpUpdateCheckoutSessionRequest);
   }
-}(this, function(MLEUtility, ApiClient, InlineResponse4007, UcpCheckoutSessionResponse, UcpCompleteCheckoutRequest, UcpCreateCheckoutSessionRequest, UcpUpdateCheckoutSessionRequest) {
+}(this, function(MLEUtility, ApiClient, InlineResponse4006, UcpCheckoutSessionResponse, UcpCompleteCheckoutRequest, UcpCreateCheckoutSessionRequest, UcpUpdateCheckoutSessionRequest) {
   'use strict';
 
   /**

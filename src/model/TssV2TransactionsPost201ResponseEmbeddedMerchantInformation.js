@@ -48,6 +48,7 @@
     var _this = this;
 
 
+
   };
 
   /**
@@ -64,6 +65,9 @@
       if (data.hasOwnProperty('resellerId')) {
         obj['resellerId'] = ApiClient.convertToType(data['resellerId'], 'String');
       }
+      if (data.hasOwnProperty('acquirerId')) {
+        obj['acquirerId'] = ApiClient.convertToType(data['acquirerId'], 'String');
+      }
     }
     return obj;
   }
@@ -73,6 +77,11 @@
    * @member {String} resellerId
    */
   exports.prototype['resellerId'] = undefined;
+  /**
+   * Identifier for the Acquirer Organization 
+   * @member {String} acquirerId
+   */
+  exports.prototype['acquirerId'] = undefined;
 
 
 

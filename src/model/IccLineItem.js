@@ -41,6 +41,7 @@
 
   /**
    * Constructs a new <code>IccLineItem</code>.
+   * (Optional)
    * @alias module:model/IccLineItem
    * @class
    */
@@ -101,12 +102,12 @@
   }
 
   /**
-   * Unique identifier for the product.
+   * (Optional) Unique identifier for the product.
    * @member {String} productSku
    */
   exports.prototype['productSku'] = undefined;
   /**
-   * Name of the product.
+   * (Optional) Name of the product.
    * @member {String} productName
    */
   exports.prototype['productName'] = undefined;
@@ -116,12 +117,12 @@
    */
   exports.prototype['quantity'] = undefined;
   /**
-   * The price of a single unit.
+   * (Optional) The price of a single unit.
    * @member {String} unitPrice
    */
   exports.prototype['unitPrice'] = undefined;
   /**
-   * ISO 4217 currency code. Currency in which the unit price is expressed.
+   * (Optional) ISO 4217 currency code. Currency in which the unit price is expressed.
    * @member {String} unitPriceCurrency
    */
   exports.prototype['unitPriceCurrency'] = undefined;
@@ -130,7 +131,7 @@
    */
   exports.prototype['amountDetail'] = undefined;
   /**
-   * URL of the product.
+   * (Optional) URL of the product.
    * @member {String} productUrl
    */
   exports.prototype['productUrl'] = undefined;
@@ -139,6 +140,7 @@
    */
   exports.prototype['policies'] = undefined;
   /**
+   * (Optional)
    * @member {Array.<module:model/IccLineItemAdditionalInfo>} additionalInfo
    */
   exports.prototype['additionalInfo'] = undefined;
