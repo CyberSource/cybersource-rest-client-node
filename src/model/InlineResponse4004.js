@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Flex400ErrorResponseDetails'], factory);
+    define(['ApiClient', 'model/InlineResponse4004Details'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Flex400ErrorResponseDetails'));
+    module.exports = factory(require('../ApiClient'), require('./InlineResponse4004Details'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.InlineResponse4004 = factory(root.CyberSource.ApiClient, root.CyberSource.Flex400ErrorResponseDetails);
+    root.CyberSource.InlineResponse4004 = factory(root.CyberSource.ApiClient, root.CyberSource.InlineResponse4004Details);
   }
-}(this, function(ApiClient, Flex400ErrorResponseDetails) {
+}(this, function(ApiClient, InlineResponse4004Details) {
   'use strict';
 
 
@@ -43,17 +43,15 @@
    * Constructs a new <code>InlineResponse4004</code>.
    * @alias module:model/InlineResponse4004
    * @class
-   * @param message {String} 
-   * @param reason {String} Possible values: - INVALID_APIKEY - INVALID_SHIPPING_INPUT_PARAMS - CAPTURE_CONTEXT_INVALID - CAPTURE_CONTEXT_EXPIRED - SDK_XHR_ERROR - UNIFIEDPAYMENTS_VALIDATION_PARAMS - UNIFIEDPAYMENTS_VALIDATION_FIELDS - UNIFIEDPAYMENT_PAYMENT_PARAMITERS - CREATE_TOKEN_TIMEOUT - CREATE_TOKEN_XHR_ERROR - SHOW_LOAD_CONTAINER_SELECTOR - SHOW_LOAD_INVALID_CONTAINER - SHOW_TOKEN_TIMEOUT - SHOW_TOKEN_XHR_ERROR - SHOW_PAYMENT_TIMEOUT
    */
-  var exports = function(message, reason) {
+  var exports = function() {
     var _this = this;
 
 
 
 
-    _this['message'] = message;
-    _this['reason'] = reason;
+
+
   };
 
   /**
@@ -67,14 +65,11 @@
     if (data) {
       obj = obj || new exports();
 
-      if (data.hasOwnProperty('correlationId')) {
-        obj['correlationId'] = ApiClient.convertToType(data['correlationId'], 'String');
+      if (data.hasOwnProperty('submitTimeUtc')) {
+        obj['submitTimeUtc'] = ApiClient.convertToType(data['submitTimeUtc'], 'String');
       }
-      if (data.hasOwnProperty('details')) {
-        obj['details'] = ApiClient.convertToType(data['details'], [Flex400ErrorResponseDetails]);
-      }
-      if (data.hasOwnProperty('informationLink')) {
-        obj['informationLink'] = ApiClient.convertToType(data['informationLink'], 'String');
+      if (data.hasOwnProperty('status')) {
+        obj['status'] = ApiClient.convertToType(data['status'], 'String');
       }
       if (data.hasOwnProperty('message')) {
         obj['message'] = ApiClient.convertToType(data['message'], 'String');
@@ -82,31 +77,37 @@
       if (data.hasOwnProperty('reason')) {
         obj['reason'] = ApiClient.convertToType(data['reason'], 'String');
       }
+      if (data.hasOwnProperty('details')) {
+        obj['details'] = ApiClient.convertToType(data['details'], [InlineResponse4004Details]);
+      }
     }
     return obj;
   }
 
   /**
-   * @member {String} correlationId
+   * Time verification was requested  Format: `YYYY-MM-DDThhmmssZ`, where: - `T`:  Separates the date and the time - `Z`:  Indicates Coordinated Universal Time (UTC), also known as Greenwich Mean Time (GMT)  Example:  `2020-01-11T224757Z` equals January 11, 2020, at 22:47:57 (10:47:57 p.m.) 
+   * @member {String} submitTimeUtc
    */
-  exports.prototype['correlationId'] = undefined;
+  exports.prototype['submitTimeUtc'] = undefined;
   /**
-   * @member {Array.<module:model/Flex400ErrorResponseDetails>} details
+   * Possible values:   - `INVALID_REQUEST` 
+   * @member {String} status
    */
-  exports.prototype['details'] = undefined;
+  exports.prototype['status'] = undefined;
   /**
-   * @member {String} informationLink
-   */
-  exports.prototype['informationLink'] = undefined;
-  /**
+   * The detail message related to the status and reason
    * @member {String} message
    */
   exports.prototype['message'] = undefined;
   /**
-   * Possible values: - INVALID_APIKEY - INVALID_SHIPPING_INPUT_PARAMS - CAPTURE_CONTEXT_INVALID - CAPTURE_CONTEXT_EXPIRED - SDK_XHR_ERROR - UNIFIEDPAYMENTS_VALIDATION_PARAMS - UNIFIEDPAYMENTS_VALIDATION_FIELDS - UNIFIEDPAYMENT_PAYMENT_PARAMITERS - CREATE_TOKEN_TIMEOUT - CREATE_TOKEN_XHR_ERROR - SHOW_LOAD_CONTAINER_SELECTOR - SHOW_LOAD_INVALID_CONTAINER - SHOW_TOKEN_TIMEOUT - SHOW_TOKEN_XHR_ERROR - SHOW_PAYMENT_TIMEOUT
+   * The reason of the status.  Possible values:   - `INVALID_REQUEST` 
    * @member {String} reason
    */
   exports.prototype['reason'] = undefined;
+  /**
+   * @member {Array.<module:model/InlineResponse4004Details>} details
+   */
+  exports.prototype['details'] = undefined;
 
 
 

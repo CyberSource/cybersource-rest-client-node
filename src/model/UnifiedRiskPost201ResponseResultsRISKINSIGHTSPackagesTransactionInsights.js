@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights', 'model/VpriTransactionInsightsAdditionalData'], factory);
+    define(['ApiClient', 'model/RISKINSIGHTSPackagesTransactionInsightsInsights', 'model/VpriTransactionInsightsAdditionalData'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights'), require('./VpriTransactionInsightsAdditionalData'));
+    module.exports = factory(require('../ApiClient'), require('./RISKINSIGHTSPackagesTransactionInsightsInsights'), require('./VpriTransactionInsightsAdditionalData'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights = factory(root.CyberSource.ApiClient, root.CyberSource.UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights, root.CyberSource.VpriTransactionInsightsAdditionalData);
+    root.CyberSource.UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights = factory(root.CyberSource.ApiClient, root.CyberSource.RISKINSIGHTSPackagesTransactionInsightsInsights, root.CyberSource.VpriTransactionInsightsAdditionalData);
   }
-}(this, function(ApiClient, UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights, VpriTransactionInsightsAdditionalData) {
+}(this, function(ApiClient, RISKINSIGHTSPackagesTransactionInsightsInsights, VpriTransactionInsightsAdditionalData) {
   'use strict';
 
 
@@ -80,7 +80,7 @@
         obj['score'] = ApiClient.convertToType(data['score'], 'Number');
       }
       if (data.hasOwnProperty('insights')) {
-        obj['insights'] = UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights.constructFromObject(data['insights']);
+        obj['insights'] = RISKINSIGHTSPackagesTransactionInsightsInsights.constructFromObject(data['insights']);
       }
       if (data.hasOwnProperty('additionalData')) {
         obj['additionalData'] = VpriTransactionInsightsAdditionalData.constructFromObject(data['additionalData']);
@@ -110,7 +110,7 @@
    */
   exports.prototype['score'] = undefined;
   /**
-   * @member {module:model/UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights} insights
+   * @member {module:model/RISKINSIGHTSPackagesTransactionInsightsInsights} insights
    */
   exports.prototype['insights'] = undefined;
   /**

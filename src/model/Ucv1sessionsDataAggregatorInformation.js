@@ -93,8 +93,8 @@
       if (data.hasOwnProperty('country')) {
         obj['country'] = ApiClient.convertToType(data['country'], 'String');
       }
-      if (data.hasOwnProperty('serviceProvidername')) {
-        obj['serviceProvidername'] = ApiClient.convertToType(data['serviceProvidername'], 'String');
+      if (data.hasOwnProperty('serviceProviderName')) {
+        obj['serviceProviderName'] = ApiClient.convertToType(data['serviceProviderName'], 'String');
       }
     }
     return obj;
@@ -141,9 +141,9 @@
   exports.prototype['country'] = undefined;
   /**
    * Contains transfer service provider name.
-   * @member {String} serviceProvidername
+   * @member {String} serviceProviderName
    */
-  exports.prototype['serviceProvidername'] = undefined;
+  exports.prototype['serviceProviderName'] = undefined;
 
 
 

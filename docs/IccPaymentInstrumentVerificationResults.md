@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cvv2VerificationCode** | **String** | Cvv2 verification result | [optional] 
-**addressVerificationCode** | **String** | Address verification result | [optional] 
+**cvv2VerificationCode** | **String** | (Optional) Cvv2 verification result | [optional] 
+**addressVerificationCode** | **String** | (Optional) Address verification result | [optional] 
 
 

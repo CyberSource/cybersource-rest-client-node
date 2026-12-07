@@ -16,5 +16,6 @@ Name | Type | Description | Notes
 **firstName** | **String** | First name of the recipient | [optional] 
 **lastName** | **String** | Last name of the recipient. | [optional] 
 **email** | **String** | Email of the recipient. | [optional] 
+**method** | **String** | Shipping method for the product. Possible values: - lowcost: Lowest-cost service - sameday: Courier or same-day service - oneday: Next-day or overnight service - twoday: Two-day service - threeday: Three-day service - pickup: Store pick-up - other: Other shipping method - none: No shipping method because product is a service or subscription<br><br>  Required for American Express SafeKey (U.S.).<br><br>  Optional field.  | [optional] 
 
 

@@ -44,8 +44,8 @@
    * Device data.
    * @alias module:model/Iccv1tokensDeviceInformationDeviceData
    * @class
-   * @param type {String} Type of device being used.   Example values are:   - Mobile Phone - Tablet - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
-   * @param brand {String} Brand name of the device.
+   * @param type {String} (Required) Type of device being used. This is a free-text field; the following are example values, not an exhaustive enumeration.   Channel labels such as PC, H5, or APP are not device types and should not be sent here.   Describe the physical device instead (for example, Stationary Computer, Laptop, or Mobile Phone).   Example values are:   - Mobile Phone - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
+   * @param brand {String} (Required) Brand name of the device.
    */
   var exports = function(type, brand) {
     var _this = this;
@@ -84,22 +84,22 @@
   }
 
   /**
-   * Type of device being used.   Example values are:   - Mobile Phone - Tablet - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
+   * (Required) Type of device being used. This is a free-text field; the following are example values, not an exhaustive enumeration.   Channel labels such as PC, H5, or APP are not device types and should not be sent here.   Describe the physical device instead (for example, Stationary Computer, Laptop, or Mobile Phone).   Example values are:   - Mobile Phone - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
    * @member {String} type
    */
   exports.prototype['type'] = undefined;
   /**
-   * Manufacturer of the device.
+   * (Optional) Manufacturer of the device.
    * @member {String} manufacturer
    */
   exports.prototype['manufacturer'] = undefined;
   /**
-   * Brand name of the device.
+   * (Required) Brand name of the device.
    * @member {String} brand
    */
   exports.prototype['brand'] = undefined;
   /**
-   * Specific model of the device.
+   * (Optional) Specific model of the device.
    * @member {String} model
    */
   exports.prototype['model'] = undefined;

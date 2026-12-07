@@ -73,12 +73,12 @@
   }
 
   /**
-   * Key for the additional information.
+   * (Optional) Key for the additional information.
    * @member {String} key
    */
   exports.prototype['key'] = undefined;
   /**
-   * Value for the additional information.
+   * (Optional) Value for the additional information.
    * @member {String} value
    */
   exports.prototype['value'] = undefined;

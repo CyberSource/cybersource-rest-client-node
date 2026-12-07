@@ -44,10 +44,10 @@
    * Mandate data. Defines the consumer's spending authorization for a purchase intent, including merchant preferences, amount limits, and product details.
    * @alias module:model/Iccv1instructionsMandates
    * @class
-   * @param mandateId {String} Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted. 
+   * @param mandateId {String} (Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate. 
    * @param declineThreshold {module:model/Iccv1instructionsDeclineThreshold} 
-   * @param effectiveUntilTime {String} UTC time in Unix epoch format.
-   * @param description {String} Description of the product.
+   * @param effectiveUntilTime {String} (Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \"effectiveUntilTime must be a future time\"; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent. 
+   * @param description {String} (Required) Description of the product.
    */
   var exports = function(mandateId, declineThreshold, effectiveUntilTime, description) {
     var _this = this;
@@ -106,22 +106,22 @@
   }
 
   /**
-   * Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted. 
+   * (Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate. 
    * @member {String} mandateId
    */
   exports.prototype['mandateId'] = undefined;
   /**
-   * User merchant preference.
+   * (Optional) User merchant preference.
    * @member {String} preferredMerchantName
    */
   exports.prototype['preferredMerchantName'] = undefined;
   /**
-   * Merchant category Description.
+   * (Optional) Merchant category Description.
    * @member {String} merchantCategory
    */
   exports.prototype['merchantCategory'] = undefined;
   /**
-   * Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\" 5311\"
+   * (Optional) Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\" 5311\"
    * @member {String} merchantCategoryCode
    */
   exports.prototype['merchantCategoryCode'] = undefined;
@@ -134,17 +134,17 @@
    */
   exports.prototype['recurringPaymentInformation'] = undefined;
   /**
-   * UTC time in Unix epoch format.
+   * (Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \"effectiveUntilTime must be a future time\"; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent. 
    * @member {String} effectiveUntilTime
    */
   exports.prototype['effectiveUntilTime'] = undefined;
   /**
-   * Quantity of the product.
+   * (Optional) Quantity of the product.
    * @member {String} quantity
    */
   exports.prototype['quantity'] = undefined;
   /**
-   * Description of the product.
+   * (Required) Description of the product.
    * @member {String} description
    */
   exports.prototype['description'] = undefined;

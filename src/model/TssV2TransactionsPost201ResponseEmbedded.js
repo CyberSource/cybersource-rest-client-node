@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries'], factory);
+    define(['ApiClient', 'model/TransactionSummaries'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries'));
+    module.exports = factory(require('../ApiClient'), require('./TransactionSummaries'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.TssV2TransactionsPost201ResponseEmbedded = factory(root.CyberSource.ApiClient, root.CyberSource.TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries);
+    root.CyberSource.TssV2TransactionsPost201ResponseEmbedded = factory(root.CyberSource.ApiClient, root.CyberSource.TransactionSummaries);
   }
-}(this, function(ApiClient, TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries) {
+}(this, function(ApiClient, TransactionSummaries) {
   'use strict';
 
 
@@ -62,7 +62,7 @@
       obj = obj || new exports();
 
       if (data.hasOwnProperty('transactionSummaries')) {
-        obj['transactionSummaries'] = ApiClient.convertToType(data['transactionSummaries'], [TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries]);
+        obj['transactionSummaries'] = ApiClient.convertToType(data['transactionSummaries'], [TransactionSummaries]);
       }
     }
     return obj;
@@ -70,7 +70,7 @@
 
   /**
    * transaction search summary
-   * @member {Array.<module:model/TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries>} transactionSummaries
+   * @member {Array.<module:model/TransactionSummaries>} transactionSummaries
    */
   exports.prototype['transactionSummaries'] = undefined;
 

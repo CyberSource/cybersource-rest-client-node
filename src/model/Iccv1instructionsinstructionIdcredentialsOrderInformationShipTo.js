@@ -44,9 +44,9 @@
    * Shipping information.
    * @alias module:model/Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo
    * @class
-   * @param country {String} Address country code ISO 3166-1 alpha-2 country code.
-   * @param countryCallingCode {String} Phone number country code as defined by the International Telecommunication Union.
-   * @param phoneNumber {String} Phone number without country code.
+   * @param country {String} (Required) Address country code ISO 3166-1 alpha-2 country code.
+   * @param countryCallingCode {String} (Required) Phone number country code as defined by the International Telecommunication Union.
+   * @param phoneNumber {String} (Required) Phone number without country code.
    */
   var exports = function(country, countryCallingCode, phoneNumber) {
     var _this = this;
@@ -150,7 +150,7 @@
    */
   exports.prototype['addressId'] = undefined;
   /**
-   * Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient's name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. 
+   * (Optional) Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient's name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. 
    * @member {String} district
    */
   exports.prototype['district'] = undefined;
@@ -160,12 +160,12 @@
    */
   exports.prototype['address1'] = undefined;
   /**
-   * Address line 2.
+   * (Optional) Address line 2.
    * @member {String} address2
    */
   exports.prototype['address2'] = undefined;
   /**
-   * Address line 3.
+   * (Optional) Address line 3.
    * @member {String} address3
    */
   exports.prototype['address3'] = undefined;
@@ -180,62 +180,62 @@
    */
   exports.prototype['administrativeArea'] = undefined;
   /**
-   * Address country code ISO 3166-1 alpha-2 country code.
+   * (Required) Address country code ISO 3166-1 alpha-2 country code.
    * @member {String} country
    */
   exports.prototype['country'] = undefined;
   /**
-   * Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code 
+   * (Conditional) Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code 
    * @member {String} postalCode
    */
   exports.prototype['postalCode'] = undefined;
   /**
-   * Date and time the address was created. UTC time in Unix epoch format.
+   * (Optional) Date and time the address was created. UTC time in Unix epoch format.
    * @member {String} createTime
    */
   exports.prototype['createTime'] = undefined;
   /**
-   * Date and time the address was last used. UTC time in Unix epoch format.
+   * (Optional) Date and time the address was last used. UTC time in Unix epoch format.
    * @member {String} lastUsedTime
    */
   exports.prototype['lastUsedTime'] = undefined;
   /**
-   * First name of the recipient.
+   * (Optional) First name of the recipient.
    * @member {String} firstName
    */
   exports.prototype['firstName'] = undefined;
   /**
-   * Middle name of the recipient.
+   * (Optional) Middle name of the recipient.
    * @member {String} middleName
    */
   exports.prototype['middleName'] = undefined;
   /**
-   * Last name of the recipient.
+   * (Optional) Last name of the recipient.
    * @member {String} lastName
    */
   exports.prototype['lastName'] = undefined;
   /**
-   * Consumer-provided email address.
+   * (Optional) Consumer-provided email address.
    * @member {String} email
    */
   exports.prototype['email'] = undefined;
   /**
-   * Phone number country code as defined by the International Telecommunication Union.
+   * (Required) Phone number country code as defined by the International Telecommunication Union.
    * @member {String} countryCallingCode
    */
   exports.prototype['countryCallingCode'] = undefined;
   /**
-   * Phone number without country code.
+   * (Required) Phone number without country code.
    * @member {String} phoneNumber
    */
   exports.prototype['phoneNumber'] = undefined;
   /**
-   * Indicates that the phone number provided is not capable of receiving text messages.
+   * (Optional) Indicates that the phone number provided is not capable of receiving text messages.
    * @member {Boolean} numberIsVoiceOnly
    */
   exports.prototype['numberIsVoiceOnly'] = undefined;
   /**
-   * Consumer-provided delivery instructions.
+   * (Optional) Consumer-provided delivery instructions.
    * @member {String} instructions
    */
   exports.prototype['instructions'] = undefined;

@@ -69,7 +69,7 @@
   }
 
   /**
-   * (Conditional) Unique Mandate identifier associated with the Transaction.
+   * (Conditional) Unique Mandate identifier associated with the Transaction. For purchase intents created with Credentials for instruction, must reference a mandate from the original instruction.
    * @member {String} mandateId
    */
   exports.prototype['mandateId'] = undefined;

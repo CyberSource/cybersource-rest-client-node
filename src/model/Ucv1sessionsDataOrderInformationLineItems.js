@@ -80,6 +80,7 @@
 
 
 
+
   };
 
   /**
@@ -185,6 +186,9 @@
       }
       if (data.hasOwnProperty('shippingDestinationTypes')) {
         obj['shippingDestinationTypes'] = ApiClient.convertToType(data['shippingDestinationTypes'], 'String');
+      }
+      if (data.hasOwnProperty('shippingPreference')) {
+        obj['shippingPreference'] = ApiClient.convertToType(data['shippingPreference'], 'String');
       }
       if (data.hasOwnProperty('gift')) {
         obj['gift'] = ApiClient.convertToType(data['gift'], 'Boolean');
@@ -350,6 +354,11 @@
    * @member {String} shippingDestinationTypes
    */
   exports.prototype['shippingDestinationTypes'] = undefined;
+  /**
+   * Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - `GET_FROM_FILE`: Uses the shipping address available from the customer's PayPal account. - `SET_PROVIDED_ADDRESS`: Uses the shipping address supplied in the `shipTo` object. The customer cannot change this address during PayPal checkout. A `shipTo` address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - `NO_SHIPPING`: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If `shippingPreference` is omitted: - If `requestShipping` = `false`, Unified Checkout uses `NO_SHIPPING`. - If `requestShipping` is `true` and a `shipTo` address is provided, Unified Checkout uses `SET_PROVIDED_ADDRESS`. - If `requestShipping` is `true` and no `shipTo` address is provided, Unified Checkout uses `GET_FROM_FILE`. 
+   * @member {String} shippingPreference
+   */
+  exports.prototype['shippingPreference'] = undefined;
   /**
    * Indicates if item is a gift
    * @member {Boolean} gift

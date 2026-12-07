@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/IccAmountDetail', 'model/Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems', 'model/Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo'], factory);
+    define(['ApiClient', 'model/IccAmountDetail', 'model/Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo', 'model/Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./IccAmountDetail'), require('./Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems'), require('./Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo'));
+    module.exports = factory(require('../ApiClient'), require('./IccAmountDetail'), require('./Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo'), require('./Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.Iccv1instructionsinstructionIdcredentialsOrderInformation = factory(root.CyberSource.ApiClient, root.CyberSource.IccAmountDetail, root.CyberSource.Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems, root.CyberSource.Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo);
+    root.CyberSource.Iccv1instructionsinstructionIdcredentialsOrderInformation = factory(root.CyberSource.ApiClient, root.CyberSource.IccAmountDetail, root.CyberSource.Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo, root.CyberSource.Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems);
   }
-}(this, function(ApiClient, IccAmountDetail, Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems, Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo) {
+}(this, function(ApiClient, IccAmountDetail, Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo, Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems) {
   'use strict';
 
 
@@ -41,7 +41,7 @@
 
   /**
    * Constructs a new <code>Iccv1instructionsinstructionIdcredentialsOrderInformation</code>.
-   * Order information.
+   * (Required) Order information for this transaction.
    * @alias module:model/Iccv1instructionsinstructionIdcredentialsOrderInformation
    * @class
    * @param amountDetail {module:model/IccAmountDetail} 
@@ -73,7 +73,7 @@
         obj['shipTo'] = Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo.constructFromObject(data['shipTo']);
       }
       if (data.hasOwnProperty('lineItems')) {
-        obj['lineItems'] = ApiClient.convertToType(data['lineItems'], [Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems]);
+        obj['lineItems'] = ApiClient.convertToType(data['lineItems'], [Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems]);
       }
       if (data.hasOwnProperty('deliveryMethod')) {
         obj['deliveryMethod'] = ApiClient.convertToType(data['deliveryMethod'], 'String');
@@ -91,7 +91,8 @@
    */
   exports.prototype['shipTo'] = undefined;
   /**
-   * @member {Array.<module:model/Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems>} lineItems
+   * (Optional) Ignored for purchase intents created with Credentials for instruction.
+   * @member {Array.<module:model/Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems>} lineItems
    */
   exports.prototype['lineItems'] = undefined;
   /**

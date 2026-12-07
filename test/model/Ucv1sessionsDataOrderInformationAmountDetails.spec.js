@@ -128,6 +128,24 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property insuranceAmount (base name: "insuranceAmount")', function() {
+      // uncomment below and update the code to test the property insuranceAmount
+      //var instane = new CyberSource.Ucv1sessionsDataOrderInformationAmountDetails();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property exchangeRate (base name: "exchangeRate")', function() {
+      // uncomment below and update the code to test the property exchangeRate
+      //var instane = new CyberSource.Ucv1sessionsDataOrderInformationAmountDetails();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property exchangeRateTimeStamp (base name: "exchangeRateTimeStamp")', function() {
+      // uncomment below and update the code to test the property exchangeRateTimeStamp
+      //var instane = new CyberSource.Ucv1sessionsDataOrderInformationAmountDetails();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

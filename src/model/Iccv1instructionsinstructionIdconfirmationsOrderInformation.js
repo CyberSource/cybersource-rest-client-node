@@ -41,17 +41,19 @@
 
   /**
    * Constructs a new <code>Iccv1instructionsinstructionIdconfirmationsOrderInformation</code>.
+   * (Conditional) Required (with amountDetail) for purchase intents created with Credentials for instruction; optional for other purchase intents. 
    * @alias module:model/Iccv1instructionsinstructionIdconfirmationsOrderInformation
    * @class
+   * @param amountDetail {module:model/IccAmountDetail} 
    */
-  var exports = function() {
+  var exports = function(amountDetail) {
     var _this = this;
 
 
 
 
 
-
+    _this['amountDetail'] = amountDetail;
 
 
 
@@ -105,22 +107,22 @@
   }
 
   /**
-   * Unique identifier for the order
+   * (Optional) Unique identifier for the order. Ignored for purchase intents created with Credentials for instruction.
    * @member {String} orderId
    */
   exports.prototype['orderId'] = undefined;
   /**
-   * Status of the order
+   * (Optional) Status of the order. Ignored for purchase intents created with Credentials for instruction.
    * @member {String} orderStatus
    */
   exports.prototype['orderStatus'] = undefined;
   /**
-   * Order date (UTC time in Epoch format)
+   * (Optional) Order date (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.
    * @member {String} orderDate
    */
   exports.prototype['orderDate'] = undefined;
   /**
-   * Expected delivery date for the order (UTC time in Epoch format)
+   * (Optional) Expected delivery date for the order (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.
    * @member {String} expectedDeliveryDate
    */
   exports.prototype['expectedDeliveryDate'] = undefined;
@@ -137,16 +139,17 @@
    */
   exports.prototype['shippingDetails'] = undefined;
   /**
-   * Tracking ID for the shipment
+   * (Optional) Tracking ID for the shipment. Ignored for purchase intents created with Credentials for instruction.
    * @member {String} trackingId
    */
   exports.prototype['trackingId'] = undefined;
   /**
-   * Shipping carrier or provider
+   * (Optional) Shipping carrier or provider. Ignored for purchase intents created with Credentials for instruction.
    * @member {String} carrier
    */
   exports.prototype['carrier'] = undefined;
   /**
+   * (Optional) Ignored for purchase intents created with Credentials for instruction.
    * @member {Array.<module:model/Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems>} lineItems
    */
   exports.prototype['lineItems'] = undefined;

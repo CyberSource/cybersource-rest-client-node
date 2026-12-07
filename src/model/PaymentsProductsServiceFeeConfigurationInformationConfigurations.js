@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation', 'model/PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation', 'model/PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts'], factory);
+    define(['ApiClient', 'model/ConfigurationsMerchantInformation', 'model/PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation', 'model/PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation'), require('./PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation'), require('./PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts'));
+    module.exports = factory(require('../ApiClient'), require('./ConfigurationsMerchantInformation'), require('./PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation'), require('./PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.PaymentsProductsServiceFeeConfigurationInformationConfigurations = factory(root.CyberSource.ApiClient, root.CyberSource.PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation, root.CyberSource.PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation, root.CyberSource.PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts);
+    root.CyberSource.PaymentsProductsServiceFeeConfigurationInformationConfigurations = factory(root.CyberSource.ApiClient, root.CyberSource.ConfigurationsMerchantInformation, root.CyberSource.PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation, root.CyberSource.PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts);
   }
-}(this, function(ApiClient, PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation, PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation, PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts) {
+}(this, function(ApiClient, ConfigurationsMerchantInformation, PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation, PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts) {
   'use strict';
 
 
@@ -75,7 +75,7 @@
         obj['merchantId'] = ApiClient.convertToType(data['merchantId'], 'String');
       }
       if (data.hasOwnProperty('merchantInformation')) {
-        obj['merchantInformation'] = PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation.constructFromObject(data['merchantInformation']);
+        obj['merchantInformation'] = ConfigurationsMerchantInformation.constructFromObject(data['merchantInformation']);
       }
       if (data.hasOwnProperty('paymentInformation')) {
         obj['paymentInformation'] = ApiClient.convertToType(data['paymentInformation'], [PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation]);
@@ -100,7 +100,7 @@
    */
   exports.prototype['merchantId'] = undefined;
   /**
-   * @member {module:model/PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation} merchantInformation
+   * @member {module:model/ConfigurationsMerchantInformation} merchantInformation
    */
   exports.prototype['merchantInformation'] = undefined;
   /**

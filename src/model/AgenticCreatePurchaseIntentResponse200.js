@@ -84,7 +84,7 @@
    */
   exports.prototype['clientCorrelationId'] = undefined;
   /**
-   * Purchase status.
+   * Not returned on a 200 response. A 200 response means the request succeeded; status values are returned only on a 202 response. 
    * @member {String} status
    */
   exports.prototype['status'] = undefined;

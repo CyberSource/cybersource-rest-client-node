@@ -70,7 +70,7 @@
   }
 
   /**
-   * Frequency of the transaction.   Possible values:     - `WEEKLY`   - `MONTHLY`   - `YEARLY` 
+   * (Optional) Frequency of the transaction.   Possible values:     - `WEEKLY`   - `MONTHLY`   - `YEARLY` 
    * @member {String} occurrence
    */
   exports.prototype['occurrence'] = undefined;

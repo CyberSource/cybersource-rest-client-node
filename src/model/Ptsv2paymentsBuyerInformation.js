@@ -59,6 +59,7 @@
 
 
 
+
   };
 
   /**
@@ -74,6 +75,9 @@
 
       if (data.hasOwnProperty('merchantCustomerId')) {
         obj['merchantCustomerId'] = ApiClient.convertToType(data['merchantCustomerId'], 'String');
+      }
+      if (data.hasOwnProperty('customerAccountId')) {
+        obj['customerAccountId'] = ApiClient.convertToType(data['customerAccountId'], 'String');
       }
       if (data.hasOwnProperty('dateOfBirth')) {
         obj['dateOfBirth'] = ApiClient.convertToType(data['dateOfBirth'], 'String');
@@ -117,6 +121,11 @@
    * @member {String} merchantCustomerId
    */
   exports.prototype['merchantCustomerId'] = undefined;
+  /**
+   * Your identifier for the customer, used to identify the customer account associated with the transaction. 
+   * @member {String} customerAccountId
+   */
+  exports.prototype['customerAccountId'] = undefined;
   /**
    * Recipient's date of birth. **Format**: `YYYYMMDD`.  This field is a `pass-through`, which means that CyberSource ensures that the value is eight numeric characters but otherwise does not verify the value or modify it in any way before sending it to the processor. If the field is not required for the transaction, CyberSource does not forward it to the processor. 
    * @member {String} dateOfBirth

@@ -68,6 +68,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property skipFastRefund (base name: "skipFastRefund")', function() {
+      // uncomment below and update the code to test the property skipFastRefund
+      //var instane = new CyberSource.Ptsv2paymentsidrefundsProcessingInformationRefundOptions();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

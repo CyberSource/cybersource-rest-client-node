@@ -51,6 +51,7 @@
     _this['clientCorrelationId'] = clientCorrelationId;
 
 
+
   };
 
   /**
@@ -70,6 +71,9 @@
       if (data.hasOwnProperty('status')) {
         obj['status'] = ApiClient.convertToType(data['status'], 'String');
       }
+      if (data.hasOwnProperty('tokenizedCardId')) {
+        obj['tokenizedCardId'] = ApiClient.convertToType(data['tokenizedCardId'], 'String');
+      }
       if (data.hasOwnProperty('pendingEvents')) {
         obj['pendingEvents'] = ApiClient.convertToType(data['pendingEvents'], ['String']);
       }
@@ -83,12 +87,17 @@
    */
   exports.prototype['clientCorrelationId'] = undefined;
   /**
-   * Enrollment status.
+   * Enrollment status.   Possible values:   - `PENDING` - enrollment is not yet complete. Complete the authentication flow indicated by `pendingEvents` (for example, a Passkey assertion) to finish enrollment.   - `EXPIRED` - the enrollment attempt is no longer usable. Re-enroll the card.   - `CANCELLED` - the enrollment attempt was cancelled. Re-enroll the card. 
    * @member {String} status
    */
   exports.prototype['status'] = undefined;
   /**
-   * Set of events that are pending completion.
+   * Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.
+   * @member {String} tokenizedCardId
+   */
+  exports.prototype['tokenizedCardId'] = undefined;
+  /**
+   * Set of events that are pending completion.   Possible values:   - `PENDING_CARDHOLDER_AUTHENTICATION` - complete cardholder authentication (for example, a Passkey assertion) to finish enrollment. 
    * @member {Array.<String>} pendingEvents
    */
   exports.prototype['pendingEvents'] = undefined;

@@ -130,6 +130,9 @@ function MerchantConfig(result) {
 
     this.maxIdleSockets = result.maxIdleSockets; // Value should be non-negative
     this.freeSocketTimeout = result.freeSocketTimeout; // Value should be non-negative and greater than or equal to 4000
+    this.maxConcurrentRequests = resilienceInteger(result, 'maxConcurrentRequests', 0, 0);
+    this.circuitBreakerFailureThreshold = resilienceInteger(result, 'circuitBreakerFailureThreshold', 0, 0);
+    this.circuitBreakerDurationMs = resilienceInteger(result, 'circuitBreakerDurationMs', 30000, 1);
     /**
 	 * Flag to enable MLE (Message Level Encryption) for response body for all APIs in SDK to get MLE Response(encrypted response) if supported by API. 
 	 */
@@ -167,6 +170,22 @@ function MerchantConfig(result) {
     }
     this.defaultPropValues();
 }
+
+function resilienceInteger(config, key, defaultValue, minimum) {
+    var value = config[key] === undefined ? defaultValue : config[key];
+    if (!Number.isSafeInteger(value) || value < minimum) {
+        throw new RangeError(key + ' must be a safe integer greater than or equal to ' + minimum + '.');
+    }
+    return value;
+}
+
+MerchantConfig.prototype.getResilienceSettings = function getResilienceSettings() {
+    return {
+        maxConcurrentRequests: this.maxConcurrentRequests,
+        circuitBreakerFailureThreshold: this.circuitBreakerFailureThreshold,
+        circuitBreakerDurationMs: this.circuitBreakerDurationMs
+    };
+};
 
 MerchantConfig.prototype.getAuthenticationType = function getAuthenticationType() {
     return this.authenticationType;

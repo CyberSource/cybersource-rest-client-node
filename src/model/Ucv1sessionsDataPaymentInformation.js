@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Ucv1sessionsDataPaymentInformationCard'], factory);
+    define(['ApiClient', 'model/Ucv1sessionsDataPaymentInformationCard', 'model/Upv1capturecontextsDataPaymentInformationEWallet'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Ucv1sessionsDataPaymentInformationCard'));
+    module.exports = factory(require('../ApiClient'), require('./Ucv1sessionsDataPaymentInformationCard'), require('./Upv1capturecontextsDataPaymentInformationEWallet'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.Ucv1sessionsDataPaymentInformation = factory(root.CyberSource.ApiClient, root.CyberSource.Ucv1sessionsDataPaymentInformationCard);
+    root.CyberSource.Ucv1sessionsDataPaymentInformation = factory(root.CyberSource.ApiClient, root.CyberSource.Ucv1sessionsDataPaymentInformationCard, root.CyberSource.Upv1capturecontextsDataPaymentInformationEWallet);
   }
-}(this, function(ApiClient, Ucv1sessionsDataPaymentInformationCard) {
+}(this, function(ApiClient, Ucv1sessionsDataPaymentInformationCard, Upv1capturecontextsDataPaymentInformationEWallet) {
   'use strict';
 
 
@@ -48,6 +48,7 @@
     var _this = this;
 
 
+
   };
 
   /**
@@ -64,6 +65,9 @@
       if (data.hasOwnProperty('card')) {
         obj['card'] = Ucv1sessionsDataPaymentInformationCard.constructFromObject(data['card']);
       }
+      if (data.hasOwnProperty('eWallet')) {
+        obj['eWallet'] = Upv1capturecontextsDataPaymentInformationEWallet.constructFromObject(data['eWallet']);
+      }
     }
     return obj;
   }
@@ -72,6 +76,10 @@
    * @member {module:model/Ucv1sessionsDataPaymentInformationCard} card
    */
   exports.prototype['card'] = undefined;
+  /**
+   * @member {module:model/Upv1capturecontextsDataPaymentInformationEWallet} eWallet
+   */
+  exports.prototype['eWallet'] = undefined;
 
 
 

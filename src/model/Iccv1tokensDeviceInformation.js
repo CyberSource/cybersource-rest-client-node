@@ -44,10 +44,10 @@
    * Device and Application instance data. Identifies the device and application from which the consumer is making the payment request.
    * @alias module:model/Iccv1tokensDeviceInformation
    * @class
-   * @param applicationName {String} Name of the connecting client application.
-   * @param fingerprintSessionId {String} Device Fingerprinting Session identifier.
+   * @param applicationName {String} (Required) Name of the calling client or integration application — not necessarily the merchant name.
+   * @param fingerprintSessionId {String} (Required) Device Fingerprinting Session identifier.
    * @param deviceData {module:model/Iccv1tokensDeviceInformationDeviceData} 
-   * @param ipAddress {String} IP address of the consumer's device.
+   * @param ipAddress {String} (Required) IP address of the consumer's device. Both IPv4 (for example, 192.168.0.100) and IPv6 (for example, 2001:db8::1) addresses are supported.
    */
   var exports = function(applicationName, fingerprintSessionId, deviceData, ipAddress) {
     var _this = this;
@@ -98,22 +98,22 @@
   }
 
   /**
-   * Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Conditionality:   - Required for browsers - Optional for non-browsers 
+   * (Conditional) Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Maximum length: 2048 characters.   Conditionality:   - Required for browsers - Optional for non-browsers 
    * @member {String} userAgent
    */
   exports.prototype['userAgent'] = undefined;
   /**
-   * Name of the connecting client application.
+   * (Required) Name of the calling client or integration application — not necessarily the merchant name.
    * @member {String} applicationName
    */
   exports.prototype['applicationName'] = undefined;
   /**
-   * Device Fingerprinting Session identifier.
+   * (Required) Device Fingerprinting Session identifier.
    * @member {String} fingerprintSessionId
    */
   exports.prototype['fingerprintSessionId'] = undefined;
   /**
-   * ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.
+   * (Optional) ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.
    * @member {String} country
    */
   exports.prototype['country'] = undefined;
@@ -122,12 +122,12 @@
    */
   exports.prototype['deviceData'] = undefined;
   /**
-   * IP address of the consumer's device.
+   * (Required) IP address of the consumer's device. Both IPv4 (for example, 192.168.0.100) and IPv6 (for example, 2001:db8::1) addresses are supported.
    * @member {String} ipAddress
    */
   exports.prototype['ipAddress'] = undefined;
   /**
-   * Unique identifier of the consumer's device.
+   * (Optional) Unique identifier of the consumer's device.
    * @member {String} clientDeviceId
    */
   exports.prototype['clientDeviceId'] = undefined;

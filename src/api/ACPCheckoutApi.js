@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['Authentication/MLEUtility', 'ApiClient', 'model/AcpCompleteCheckoutRequest', 'model/AcpCreateCheckoutSessionRequest', 'model/AcpUpdateCheckoutSessionRequest', 'model/CancelCheckoutResponse', 'model/CheckoutSessionResponse', 'model/CompleteCheckoutResponse', 'model/InlineResponse4007'], factory);
+    define(['Authentication/MLEUtility', 'ApiClient', 'model/AcpCompleteCheckoutRequest', 'model/AcpCreateCheckoutSessionRequest', 'model/AcpUpdateCheckoutSessionRequest', 'model/CancelCheckoutResponse', 'model/CheckoutSessionResponse', 'model/CompleteCheckoutResponse', 'model/InlineResponse4006'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/AcpCompleteCheckoutRequest'), require('../model/AcpCreateCheckoutSessionRequest'), require('../model/AcpUpdateCheckoutSessionRequest'), require('../model/CancelCheckoutResponse'), require('../model/CheckoutSessionResponse'), require('../model/CompleteCheckoutResponse'), require('../model/InlineResponse4007'));
+    module.exports = factory(require('../authentication/util/MLEUtility'), require('../ApiClient'), require('../model/AcpCompleteCheckoutRequest'), require('../model/AcpCreateCheckoutSessionRequest'), require('../model/AcpUpdateCheckoutSessionRequest'), require('../model/CancelCheckoutResponse'), require('../model/CheckoutSessionResponse'), require('../model/CompleteCheckoutResponse'), require('../model/InlineResponse4006'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.ACPCheckoutApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.AcpCompleteCheckoutRequest, root.CyberSource.AcpCreateCheckoutSessionRequest, root.CyberSource.AcpUpdateCheckoutSessionRequest, root.CyberSource.CancelCheckoutResponse, root.CyberSource.CheckoutSessionResponse, root.CyberSource.CompleteCheckoutResponse, root.CyberSource.InlineResponse4007);
+    root.CyberSource.ACPCheckoutApi = factory(root.Authentication.MLEUtility, root.CyberSource.ApiClient, root.CyberSource.AcpCompleteCheckoutRequest, root.CyberSource.AcpCreateCheckoutSessionRequest, root.CyberSource.AcpUpdateCheckoutSessionRequest, root.CyberSource.CancelCheckoutResponse, root.CyberSource.CheckoutSessionResponse, root.CyberSource.CompleteCheckoutResponse, root.CyberSource.InlineResponse4006);
   }
-}(this, function(MLEUtility, ApiClient, AcpCompleteCheckoutRequest, AcpCreateCheckoutSessionRequest, AcpUpdateCheckoutSessionRequest, CancelCheckoutResponse, CheckoutSessionResponse, CompleteCheckoutResponse, InlineResponse4007) {
+}(this, function(MLEUtility, ApiClient, AcpCompleteCheckoutRequest, AcpCreateCheckoutSessionRequest, AcpUpdateCheckoutSessionRequest, CancelCheckoutResponse, CheckoutSessionResponse, CompleteCheckoutResponse, InlineResponse4006) {
   'use strict';
 
   /**

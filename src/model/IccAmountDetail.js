@@ -44,7 +44,7 @@
    * Amount Detail data. Breaks down the total transaction amount into components.
    * @alias module:model/IccAmountDetail
    * @class
-   * @param totalAmount {String} The final amount that the customer needs to pay or paid.
+   * @param totalAmount {String} (Required) The final amount that the customer needs to pay or paid.
    * @param currency {String} (Conditional) ISO 4217 currency code. Currency in which the transactionAmount, subTotal, tax, Shipping& handling or discount amount is expressed. Conditionality - Required when either transactionAmount, subTotal, tax, Shipping& handling or discount amount is present. 
    */
   var exports = function(totalAmount, currency) {
@@ -92,7 +92,7 @@
   }
 
   /**
-   * The final amount that the customer needs to pay or paid.
+   * (Required) The final amount that the customer needs to pay or paid.
    * @member {String} totalAmount
    */
   exports.prototype['totalAmount'] = undefined;
@@ -102,22 +102,22 @@
    */
   exports.prototype['currency'] = undefined;
   /**
-   * The total transaction amount before any taxes or discounts are applied.
+   * (Optional) The total transaction amount before any taxes or discounts are applied.
    * @member {String} subTotalAmount
    */
   exports.prototype['subTotalAmount'] = undefined;
   /**
-   * The total discount amount applied to the transaction.
+   * (Optional) The total discount amount applied to the transaction.
    * @member {String} discountAmount
    */
   exports.prototype['discountAmount'] = undefined;
   /**
-   * The total shipping and handling cost(amount) applied to the transaction.
+   * (Optional) The total shipping and handling cost(amount) applied to the transaction.
    * @member {String} shippingAmount
    */
   exports.prototype['shippingAmount'] = undefined;
   /**
-   * The total shipping and handling cost(amount) applied to the transaction.
+   * (Optional) The total shipping and handling cost(amount) applied to the transaction.
    * @member {String} handlingAmount
    */
   exports.prototype['handlingAmount'] = undefined;

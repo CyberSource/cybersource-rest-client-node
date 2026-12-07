@@ -92,6 +92,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property consumer (base name: "consumer")', function() {
+      // uncomment below and update the code to test the property consumer
+      //var instane = new CyberSource.AgenticCreatePurchaseIntentRequest();
+      //expect(instance).to.be();
+    });
+
     it('should have the property isRecurring (base name: "isRecurring")', function() {
       // uncomment below and update the code to test the property isRecurring
       //var instane = new CyberSource.AgenticCreatePurchaseIntentRequest();

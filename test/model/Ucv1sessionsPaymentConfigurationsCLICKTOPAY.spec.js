@@ -68,6 +68,24 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property recognitionTokens (base name: "recognitionTokens")', function() {
+      // uncomment below and update the code to test the property recognitionTokens
+      //var instane = new CyberSource.Ucv1sessionsPaymentConfigurationsCLICKTOPAY();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property networkConfigurations (base name: "networkConfigurations")', function() {
+      // uncomment below and update the code to test the property networkConfigurations
+      //var instane = new CyberSource.Ucv1sessionsPaymentConfigurationsCLICKTOPAY();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property authenticationPreferences (base name: "authenticationPreferences")', function() {
+      // uncomment below and update the code to test the property authenticationPreferences
+      //var instane = new CyberSource.Ucv1sessionsPaymentConfigurationsCLICKTOPAY();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

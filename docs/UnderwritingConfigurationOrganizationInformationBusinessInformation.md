@@ -26,6 +26,6 @@ Name | Type | Description | Notes
 **businessContact** | [**UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact**](UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact.md) |  | [optional] 
 **businessDetails** | [**UnderwritingConfigurationBusinessDetails**](UnderwritingConfigurationBusinessDetails.md) |  | [optional] 
 **ownerInformation** | [**[UnderwritingConfigurationOwnerInformation]**](UnderwritingConfigurationOwnerInformation.md) |  | [optional] 
-**directorInformation** | [**[UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation]**](UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation.md) |  | [optional] 
+**directorInformation** | [**[UnderwritingConfigurationDirectorInformation]**](UnderwritingConfigurationDirectorInformation.md) |  | [optional] 
 
 

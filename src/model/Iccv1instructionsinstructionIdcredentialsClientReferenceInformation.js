@@ -44,7 +44,7 @@
    * Client reference information.
    * @alias module:model/Iccv1instructionsinstructionIdcredentialsClientReferenceInformation
    * @class
-   * @param code {String} A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
+   * @param code {String} (Required) A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
    */
   var exports = function(code) {
     var _this = this;
@@ -71,7 +71,7 @@
   }
 
   /**
-   * A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
+   * (Required) A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
    * @member {String} code
    */
   exports.prototype['code'] = undefined;

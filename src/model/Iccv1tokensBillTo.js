@@ -41,12 +41,12 @@
 
   /**
    * Constructs a new <code>Iccv1tokensBillTo</code>.
-   * Consumer billing information.  Required during card enrollment to identify the cardholder.
+   * Consumer billing information.  Required during card enrollment to identify the cardholder. Only accepted on Enroll a card; the purchase-intent operations do not accept billTo.
    * @alias module:model/Iccv1tokensBillTo
    * @class
-   * @param countryCallingCode {String} Phone number country code as defined by the International Telecommunication Union.
-   * @param phoneNumber {String} Phone number without country code.
-   * @param country {String} Consumer-provided country code. ISO 3166-1 alpha-2 country code.
+   * @param countryCallingCode {String} (Required) Phone number country code as defined by the International Telecommunication Union.
+   * @param phoneNumber {String} (Required) Phone number without country code.
+   * @param country {String} (Required) Consumer-provided country code. ISO 3166-1 alpha-2 country code.
    */
   var exports = function(countryCallingCode, phoneNumber, country) {
     var _this = this;
@@ -101,42 +101,42 @@
   }
 
   /**
-   * Consumer-provided first name.
+   * (Optional) Consumer-provided first name.
    * @member {String} firstName
    */
   exports.prototype['firstName'] = undefined;
   /**
-   * Consumer-provided last name.
+   * (Optional) Consumer-provided last name.
    * @member {String} lastName
    */
   exports.prototype['lastName'] = undefined;
   /**
-   * Consumer-provided full name.
+   * (Optional) Consumer-provided full name.
    * @member {String} fullName
    */
   exports.prototype['fullName'] = undefined;
   /**
-   * Consumer-provided email address.
+   * (Optional) Consumer-provided email address.
    * @member {String} email
    */
   exports.prototype['email'] = undefined;
   /**
-   * Phone number country code as defined by the International Telecommunication Union.
+   * (Required) Phone number country code as defined by the International Telecommunication Union.
    * @member {String} countryCallingCode
    */
   exports.prototype['countryCallingCode'] = undefined;
   /**
-   * Phone number without country code.
+   * (Required) Phone number without country code.
    * @member {String} phoneNumber
    */
   exports.prototype['phoneNumber'] = undefined;
   /**
-   * Indicates that the phone number provided is not capable of receiving text messages.
+   * (Optional) Indicates that the phone number provided is not capable of receiving text messages.
    * @member {Boolean} numberIsVoiceOnly
    */
   exports.prototype['numberIsVoiceOnly'] = undefined;
   /**
-   * Consumer-provided country code. ISO 3166-1 alpha-2 country code.
+   * (Required) Consumer-provided country code. ISO 3166-1 alpha-2 country code.
    * @member {String} country
    */
   exports.prototype['country'] = undefined;

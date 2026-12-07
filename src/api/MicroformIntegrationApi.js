@@ -94,7 +94,7 @@
       var returnType = 'String';
 
       //check isMLE for an api method 'this.generateCaptureContext'
-      var inboundMLEStatus = 'false';
+      var inboundMLEStatus = 'optional';
       var isMLEForApi = MLEUtility.checkIsMLEForAPI(this.apiClient.merchantConfig, inboundMLEStatus, 'generateCaptureContext');
       const isResponseMLEForApi = MLEUtility.checkIsResponseMLEForAPI(this.apiClient.merchantConfig, ['generateCaptureContext']);
 

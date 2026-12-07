@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails'], factory);
+    define(['ApiClient', 'model/InterchangeClearingLevelDetails'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails'));
+    module.exports = factory(require('../ApiClient'), require('./InterchangeClearingLevelDetails'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.ReportingV3InterchangeClearingLevelDetailsGet200Response = factory(root.CyberSource.ApiClient, root.CyberSource.ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails);
+    root.CyberSource.ReportingV3InterchangeClearingLevelDetailsGet200Response = factory(root.CyberSource.ApiClient, root.CyberSource.InterchangeClearingLevelDetails);
   }
-}(this, function(ApiClient, ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails) {
+}(this, function(ApiClient, InterchangeClearingLevelDetails) {
   'use strict';
 
 
@@ -70,7 +70,7 @@
         obj['endDate'] = ApiClient.convertToType(data['endDate'], 'Date');
       }
       if (data.hasOwnProperty('interchangeClearingLevelDetails')) {
-        obj['interchangeClearingLevelDetails'] = ApiClient.convertToType(data['interchangeClearingLevelDetails'], [ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails]);
+        obj['interchangeClearingLevelDetails'] = ApiClient.convertToType(data['interchangeClearingLevelDetails'], [InterchangeClearingLevelDetails]);
       }
     }
     return obj;
@@ -88,7 +88,7 @@
   exports.prototype['endDate'] = undefined;
   /**
    * List of InterchangeClearingLevelDetail
-   * @member {Array.<module:model/ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails>} interchangeClearingLevelDetails
+   * @member {Array.<module:model/InterchangeClearingLevelDetails>} interchangeClearingLevelDetails
    */
   exports.prototype['interchangeClearingLevelDetails'] = undefined;
 

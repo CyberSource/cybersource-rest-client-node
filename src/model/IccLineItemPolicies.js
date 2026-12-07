@@ -94,36 +94,37 @@
   }
 
   /**
-   * Any specific terms and conditions related to the sale, payment, use of the product.
+   * (Optional) Any specific terms and conditions related to the sale, payment, use of the product.
    * @member {String} termsAndConditions
    */
   exports.prototype['termsAndConditions'] = undefined;
   /**
-   * Any specific terms and conditions related to the cancellation of the order.
+   * (Optional) Any specific terms and conditions related to the cancellation of the order.
    * @member {String} cancellationPolicy
    */
   exports.prototype['cancellationPolicy'] = undefined;
   /**
-   * Any specific terms and conditions related to the refund.
+   * (Optional) Any specific terms and conditions related to the refund.
    * @member {String} refundPolicy
    */
   exports.prototype['refundPolicy'] = undefined;
   /**
-   * Any specific terms and conditions related to the dispute.
+   * (Optional) Any specific terms and conditions related to the dispute.
    * @member {String} disputePolicy
    */
   exports.prototype['disputePolicy'] = undefined;
   /**
-   * Any specific terms and conditions related to the shipping.
+   * (Optional) Any specific terms and conditions related to the shipping.
    * @member {String} shippingPolicy
    */
   exports.prototype['shippingPolicy'] = undefined;
   /**
-   * Any specific terms and conditions related to the discount.
+   * (Optional) Any specific terms and conditions related to the discount.
    * @member {String} discountAndPromotions
    */
   exports.prototype['discountAndPromotions'] = undefined;
   /**
+   * (Optional)
    * @member {Object} propertyName
    */
   exports.prototype['propertyName'] = undefined;

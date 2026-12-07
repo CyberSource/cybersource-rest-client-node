@@ -19,6 +19,55 @@ The CyberSource Node client provides convenient access to the [CyberSource REST 
 
 * Node.js version 14.21.3 or higher.
 
+## Cancelling requests
+
+The callback-based `ApiClient.callApi()` returns a handle with `cancel(reason)` and
+an `AbortSignal` in `signal`. Calling `cancel()` aborts the Axios request; the
+callback receives a cancellation error, whose message is the supplied reason.
+Generated API methods return this handle when request MLE is not enabled. The
+previous Axios `token` property is no longer available.
+
+For file downloads, the callback runs when response headers arrive, before the
+file finishes streaming. Cancelling after that point stops the stream without
+calling the callback again.
+
+## Optional resilience controls
+
+The merchant configuration supports a fail-fast bulkhead and circuit breaker:
+
+```javascript
+var merchantConfig = {
+    // Include your usual authentication and environment settings.
+    maxConcurrentRequests: 100,
+    circuitBreakerFailureThreshold: 5,
+    circuitBreakerDurationMs: 30000
+};
+```
+
+Both controls are disabled by default. `maxConcurrentRequests` is the maximum
+number of in-flight requests; `0` disables the bulkhead. Calls above the limit
+are rejected immediately, without a queue, with error code
+`SDK_BULKHEAD_REJECTED`. A download holds its slot until the file stream
+finishes, fails, or is cancelled.
+
+`circuitBreakerFailureThreshold` is the number of consecutive transport
+failures or timeouts that opens the breaker; `0` disables it.
+`circuitBreakerDurationMs` is the open period, defaulting to 30000 ms. While
+open, requests fail with `SDK_CIRCUIT_OPEN`. After that period, one request
+is allowed as a recovery probe. Caller cancellation does not count as a
+failure. HTTP responses, including 4xx and 5xx, reset the transport-failure
+count rather than opening the breaker.
+
+All three values must be safe integers; limits and thresholds must be
+non-negative and the duration must be positive. Errors are delivered through
+the normal callback. State is local to each `ApiClient` instance and process;
+these controls do not enforce a shared limit across instances or processes.
+Use separate clients for separate workload limits, but note that clients with
+matching connection settings may still share an agent and its sockets. Request
+MLE encryption happens before the HTTP request and is not included in the
+bulkhead. Neither control automatically retries a payment; a timed-out
+payment may still have been processed.
+
 ## Installation
 
 ```shell

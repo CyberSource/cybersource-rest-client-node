@@ -104,8 +104,8 @@
       //expect(instance).to.be();
     });
 
-    it('should have the property serviceProvidername (base name: "serviceProvidername")', function() {
-      // uncomment below and update the code to test the property serviceProvidername
+    it('should have the property serviceProviderName (base name: "serviceProviderName")', function() {
+      // uncomment below and update the code to test the property serviceProviderName
       //var instane = new CyberSource.Ucv1sessionsDataAggregatorInformation();
       //expect(instance).to.be();
     });

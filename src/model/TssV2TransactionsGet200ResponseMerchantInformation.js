@@ -48,6 +48,7 @@
     var _this = this;
 
 
+
   };
 
   /**
@@ -64,6 +65,9 @@
       if (data.hasOwnProperty('merchantDescriptor')) {
         obj['merchantDescriptor'] = TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor.constructFromObject(data['merchantDescriptor']);
       }
+      if (data.hasOwnProperty('acquirerId')) {
+        obj['acquirerId'] = ApiClient.convertToType(data['acquirerId'], 'String');
+      }
     }
     return obj;
   }
@@ -72,6 +76,11 @@
    * @member {module:model/TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor} merchantDescriptor
    */
   exports.prototype['merchantDescriptor'] = undefined;
+  /**
+   * Identifier for the Acquirer Organization 
+   * @member {String} acquirerId
+   */
+  exports.prototype['acquirerId'] = undefined;
 
 
 

@@ -41,6 +41,7 @@
 
   /**
    * Constructs a new <code>IccPaymentInstrumentVerificationResults</code>.
+   * (Optional)
    * @alias module:model/IccPaymentInstrumentVerificationResults
    * @class
    */
@@ -73,12 +74,12 @@
   }
 
   /**
-   * Cvv2 verification result
+   * (Optional) Cvv2 verification result
    * @member {String} cvv2VerificationCode
    */
   exports.prototype['cvv2VerificationCode'] = undefined;
   /**
-   * Address verification result
+   * (Optional) Address verification result
    * @member {String} addressVerificationCode
    */
   exports.prototype['addressVerificationCode'] = undefined;

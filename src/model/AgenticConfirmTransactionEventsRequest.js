@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/Iccv1instructionsinstructionIdconfirmationsConfirmationData', 'model/Iccv1tokensPaymentInformation'], factory);
+    define(['ApiClient', 'model/Iccv1credentialsforinstructionAgent', 'model/Iccv1instructionsinstructionIdconfirmationsConfirmationData', 'model/Iccv1tokensPaymentInformation'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./Iccv1instructionsinstructionIdconfirmationsConfirmationData'), require('./Iccv1tokensPaymentInformation'));
+    module.exports = factory(require('../ApiClient'), require('./Iccv1credentialsforinstructionAgent'), require('./Iccv1instructionsinstructionIdconfirmationsConfirmationData'), require('./Iccv1tokensPaymentInformation'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.AgenticConfirmTransactionEventsRequest = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsConfirmationData, root.CyberSource.Iccv1tokensPaymentInformation);
+    root.CyberSource.AgenticConfirmTransactionEventsRequest = factory(root.CyberSource.ApiClient, root.CyberSource.Iccv1credentialsforinstructionAgent, root.CyberSource.Iccv1instructionsinstructionIdconfirmationsConfirmationData, root.CyberSource.Iccv1tokensPaymentInformation);
   }
-}(this, function(ApiClient, Iccv1instructionsinstructionIdconfirmationsConfirmationData, Iccv1tokensPaymentInformation) {
+}(this, function(ApiClient, Iccv1credentialsforinstructionAgent, Iccv1instructionsinstructionIdconfirmationsConfirmationData, Iccv1tokensPaymentInformation) {
   'use strict';
 
 
@@ -43,7 +43,7 @@
    * Constructs a new <code>AgenticConfirmTransactionEventsRequest</code>.
    * @alias module:model/AgenticConfirmTransactionEventsRequest
    * @class
-   * @param clientCorrelationId {String} Client Correlation Id used during the tokenization or during FIDO assertion.
+   * @param clientCorrelationId {String} (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @param paymentInformation {module:model/Iccv1tokensPaymentInformation} 
    * @param confirmationData {Array.<module:model/Iccv1instructionsinstructionIdconfirmationsConfirmationData>} (Required) Contains Transaction, Order and Payment Confirmation Events.
    */
@@ -53,6 +53,9 @@
     _this['clientCorrelationId'] = clientCorrelationId;
     _this['paymentInformation'] = paymentInformation;
     _this['confirmationData'] = confirmationData;
+
+
+
   };
 
   /**
@@ -75,12 +78,21 @@
       if (data.hasOwnProperty('confirmationData')) {
         obj['confirmationData'] = ApiClient.convertToType(data['confirmationData'], [Iccv1instructionsinstructionIdconfirmationsConfirmationData]);
       }
+      if (data.hasOwnProperty('agent')) {
+        obj['agent'] = Iccv1credentialsforinstructionAgent.constructFromObject(data['agent']);
+      }
+      if (data.hasOwnProperty('instructionCompleted')) {
+        obj['instructionCompleted'] = ApiClient.convertToType(data['instructionCompleted'], 'Boolean');
+      }
+      if (data.hasOwnProperty('mandatesCompleted')) {
+        obj['mandatesCompleted'] = ApiClient.convertToType(data['mandatesCompleted'], 'Boolean');
+      }
     }
     return obj;
   }
 
   /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @member {String} clientCorrelationId
    */
   exports.prototype['clientCorrelationId'] = undefined;
@@ -93,6 +105,20 @@
    * @member {Array.<module:model/Iccv1instructionsinstructionIdconfirmationsConfirmationData>} confirmationData
    */
   exports.prototype['confirmationData'] = undefined;
+  /**
+   * @member {module:model/Iccv1credentialsforinstructionAgent} agent
+   */
+  exports.prototype['agent'] = undefined;
+  /**
+   * (Optional) For purchase intents created with Credentials for instruction only. Set to true to mark the purchase intent COMPLETED and prevent further credential retrievals. Ignored for other purchase intents. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; when omitted or false, the purchase intent stays ACTIVE. Send true only when no further credential retrievals are needed; it also overrides the mandateReferenceData status values.
+   * @member {Boolean} instructionCompleted
+   */
+  exports.prototype['instructionCompleted'] = undefined;
+  /**
+   * (Optional) For other purchase intents only; ignored for purchase intents created with Credentials for instruction. Set to true to mark all mandates linked to this purchase intent as completed, with your agent treated as the authoritative source for reconciliation.
+   * @member {Boolean} mandatesCompleted
+   */
+  exports.prototype['mandatesCompleted'] = undefined;
 
 
 

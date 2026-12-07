@@ -59,6 +59,7 @@
 
 
 
+
   };
 
   /**
@@ -107,6 +108,9 @@
       }
       if (data.hasOwnProperty('account')) {
         obj['account'] = Ucv1sessionsDataSenderInformationAccount.constructFromObject(data['account']);
+      }
+      if (data.hasOwnProperty('email')) {
+        obj['email'] = ApiClient.convertToType(data['email'], 'String');
       }
     }
     return obj;
@@ -171,6 +175,11 @@
    * @member {module:model/Ucv1sessionsDataSenderInformationAccount} account
    */
   exports.prototype['account'] = undefined;
+  /**
+   * The email address of the sender.<br><br>  Optional field. 
+   * @member {String} email
+   */
+  exports.prototype['email'] = undefined;
 
 
 

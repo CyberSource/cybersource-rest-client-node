@@ -16,18 +16,18 @@
 (function(root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
-    define(['ApiClient', 'model/UnderwritingConfigurationBusinessDetails', 'model/UnderwritingConfigurationOrganizationInformationBusinessInformationAddress', 'model/UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact', 'model/UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation', 'model/UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress', 'model/UnderwritingConfigurationOwnerInformation'], factory);
+    define(['ApiClient', 'model/UnderwritingConfigurationBusinessDetails', 'model/UnderwritingConfigurationDirectorInformation', 'model/UnderwritingConfigurationOrganizationInformationBusinessInformationAddress', 'model/UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact', 'model/UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress', 'model/UnderwritingConfigurationOwnerInformation'], factory);
   } else if (typeof module === 'object' && module.exports) {
     // CommonJS-like environments that support module.exports, like Node.
-    module.exports = factory(require('../ApiClient'), require('./UnderwritingConfigurationBusinessDetails'), require('./UnderwritingConfigurationOrganizationInformationBusinessInformationAddress'), require('./UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact'), require('./UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation'), require('./UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress'), require('./UnderwritingConfigurationOwnerInformation'));
+    module.exports = factory(require('../ApiClient'), require('./UnderwritingConfigurationBusinessDetails'), require('./UnderwritingConfigurationDirectorInformation'), require('./UnderwritingConfigurationOrganizationInformationBusinessInformationAddress'), require('./UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact'), require('./UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress'), require('./UnderwritingConfigurationOwnerInformation'));
   } else {
     // Browser globals (root is window)
     if (!root.CyberSource) {
       root.CyberSource = {};
     }
-    root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformation = factory(root.CyberSource.ApiClient, root.CyberSource.UnderwritingConfigurationBusinessDetails, root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformationAddress, root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact, root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation, root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress, root.CyberSource.UnderwritingConfigurationOwnerInformation);
+    root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformation = factory(root.CyberSource.ApiClient, root.CyberSource.UnderwritingConfigurationBusinessDetails, root.CyberSource.UnderwritingConfigurationDirectorInformation, root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformationAddress, root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact, root.CyberSource.UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress, root.CyberSource.UnderwritingConfigurationOwnerInformation);
   }
-}(this, function(ApiClient, UnderwritingConfigurationBusinessDetails, UnderwritingConfigurationOrganizationInformationBusinessInformationAddress, UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact, UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation, UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress, UnderwritingConfigurationOwnerInformation) {
+}(this, function(ApiClient, UnderwritingConfigurationBusinessDetails, UnderwritingConfigurationDirectorInformation, UnderwritingConfigurationOrganizationInformationBusinessInformationAddress, UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact, UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress, UnderwritingConfigurationOwnerInformation) {
   'use strict';
 
 
@@ -165,7 +165,7 @@
         obj['ownerInformation'] = ApiClient.convertToType(data['ownerInformation'], [UnderwritingConfigurationOwnerInformation]);
       }
       if (data.hasOwnProperty('directorInformation')) {
-        obj['directorInformation'] = ApiClient.convertToType(data['directorInformation'], [UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation]);
+        obj['directorInformation'] = ApiClient.convertToType(data['directorInformation'], [UnderwritingConfigurationDirectorInformation]);
       }
     }
     return obj;
@@ -281,7 +281,7 @@
    */
   exports.prototype['ownerInformation'] = undefined;
   /**
-   * @member {Array.<module:model/UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation>} directorInformation
+   * @member {Array.<module:model/UnderwritingConfigurationDirectorInformation>} directorInformation
    */
   exports.prototype['directorInformation'] = undefined;
 

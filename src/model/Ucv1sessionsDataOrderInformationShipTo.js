@@ -60,6 +60,7 @@
 
 
 
+
   };
 
   /**
@@ -111,6 +112,9 @@
       }
       if (data.hasOwnProperty('email')) {
         obj['email'] = ApiClient.convertToType(data['email'], 'String');
+      }
+      if (data.hasOwnProperty('method')) {
+        obj['method'] = ApiClient.convertToType(data['method'], 'String');
       }
     }
     return obj;
@@ -181,6 +185,11 @@
    * @member {String} email
    */
   exports.prototype['email'] = undefined;
+  /**
+   * Shipping method for the product. Possible values: - lowcost: Lowest-cost service - sameday: Courier or same-day service - oneday: Next-day or overnight service - twoday: Two-day service - threeday: Three-day service - pickup: Store pick-up - other: Other shipping method - none: No shipping method because product is a service or subscription<br><br>  Required for American Express SafeKey (U.S.).<br><br>  Optional field. 
+   * @member {String} method
+   */
+  exports.prototype['method'] = undefined;
 
 
 

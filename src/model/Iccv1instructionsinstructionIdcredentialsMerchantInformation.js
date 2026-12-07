@@ -44,7 +44,7 @@
    * Merchant Information data.
    * @alias module:model/Iccv1instructionsinstructionIdcredentialsMerchantInformation
    * @class
-   * @param merchantName {String} Merchant name. Required for the Network's system to facilitate authentication.
+   * @param merchantName {String} (Required) Merchant name. Required for the Network's system to facilitate authentication. Maximum length 40 characters. There is no separate merchantDescriptor.name field — provide the merchant name only here.
    * @param merchantDescriptor {module:model/IccMerchantDescriptor} 
    */
   var exports = function(merchantName, merchantDescriptor) {
@@ -97,12 +97,12 @@
    */
   exports.prototype['merchantId'] = undefined;
   /**
-   * Merchant name. Required for the Network's system to facilitate authentication.
+   * (Required) Merchant name. Required for the Network's system to facilitate authentication. Maximum length 40 characters. There is no separate merchantDescriptor.name field — provide the merchant name only here.
    * @member {String} merchantName
    */
   exports.prototype['merchantName'] = undefined;
   /**
-   * (Conditional) Code associated with Merchant Category. Describes the merchant's type of business, product or service. If it is checked, it has to be valid value. Ex, \"5311\"
+   * (Conditional) Code associated with Merchant Category. Describes the merchant's type of business, product or service. If it is checked, it has to be valid value. Ex, \"5311\"   Ignored for purchase intents created with Credentials for instruction. 
    * @member {String} categoryCode
    */
   exports.prototype['categoryCode'] = undefined;
@@ -116,7 +116,7 @@
    */
   exports.prototype['domainName'] = undefined;
   /**
-   * Merchant's preferred locale. For example:[\"en_US\",\"fr_CA\"] ISO language country pair. [ISO 639-1 Code] [ISO 3166-1 alpha-2 country code]
+   * (Optional) Merchant's preferred locale. For example:[\"en_US\",\"fr_CA\"] ISO language country pair. [ISO 639-1 Code] [ISO 3166-1 alpha-2 country code]
    * @member {String} language
    */
   exports.prototype['language'] = undefined;

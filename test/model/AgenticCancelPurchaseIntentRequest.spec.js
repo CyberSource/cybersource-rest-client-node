@@ -80,6 +80,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property agent (base name: "agent")', function() {
+      // uncomment below and update the code to test the property agent
+      //var instane = new CyberSource.AgenticCancelPurchaseIntentRequest();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

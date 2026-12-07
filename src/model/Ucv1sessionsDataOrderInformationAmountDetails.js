@@ -59,6 +59,9 @@
 
 
 
+
+
+
   };
 
   /**
@@ -107,6 +110,15 @@
       }
       if (data.hasOwnProperty('taxDetails')) {
         obj['taxDetails'] = ApiClient.convertToType(data['taxDetails'], [Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails]);
+      }
+      if (data.hasOwnProperty('insuranceAmount')) {
+        obj['insuranceAmount'] = ApiClient.convertToType(data['insuranceAmount'], 'String');
+      }
+      if (data.hasOwnProperty('exchangeRate')) {
+        obj['exchangeRate'] = ApiClient.convertToType(data['exchangeRate'], 'String');
+      }
+      if (data.hasOwnProperty('exchangeRateTimeStamp')) {
+        obj['exchangeRateTimeStamp'] = ApiClient.convertToType(data['exchangeRateTimeStamp'], 'String');
       }
     }
     return obj;
@@ -170,6 +182,21 @@
    * @member {Array.<module:model/Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails>} taxDetails
    */
   exports.prototype['taxDetails'] = undefined;
+  /**
+   * Amount being charged for the insurance fee.<br><br>  Optional field. 
+   * @member {String} insuranceAmount
+   */
+  exports.prototype['insuranceAmount'] = undefined;
+  /**
+   * Exchange rate returned by the DCC service. Includes a decimal point and a maximum of 4 decimal places.<br><br>  Optional field. 
+   * @member {String} exchangeRate
+   */
+  exports.prototype['exchangeRate'] = undefined;
+  /**
+   * Time stamp for the exchange rate. This value is returned by the DCC service.<br><br>  Format: `YYYYMMDD~HH:MM` where ~ denotes a space.<br><br>  Optional field. 
+   * @member {String} exchangeRateTimeStamp
+   */
+  exports.prototype['exchangeRateTimeStamp'] = undefined;
 
 
 
